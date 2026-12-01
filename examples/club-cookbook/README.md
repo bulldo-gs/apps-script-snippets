@@ -23,7 +23,7 @@ Make a working copy of the Google Forms response sheet. Add or rename these five
 
 In Sheets select **File → Download → Comma-separated values (.csv)** on the response tab. Open the CSV in a text editor and paste the entire file into the workshop. The original submission order controls the print order. A missing field in an approved row stops the build and identifies that row. Use **Build proof** after each change. The downloaded proof contains only the printed fields of approved entries.
 
-For a separate approved-only review in Sheets, open **Extensions → Apps Script** in a copy of your workbook. Paste `Code.gs`, save, and enter `=COOKBOOK_APPROVED(A1:E4)` in an empty area. Extend the range to cover your headers and all response rows. The function returns four columns and takes its order from the sheet. It reads only its input range. The print workshop accepts the original five-column CSV.
+For a separate approved-only review in Sheets, open **Extensions → Apps Script** in a copy of your workbook. Paste `Code.gs`, save, then add an empty tab named **Review**. In its first cell enter `=COOKBOOK_APPROVED('Responses'!A1:E4)`. Replace `Responses` with the actual source tab name and extend the range to cover all its rows. Download the CSV from the original response tab. The function returns four columns and takes its order from the sheet. It reads only its input range. The print workshop accepts the original five-column CSV.
 
 ## Reuse the layout
 
