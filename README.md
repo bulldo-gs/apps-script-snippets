@@ -90,6 +90,8 @@ Calendar, Forms, and Slides.
 
 [Check a local Apps Script file for legacy Rhino syntax](examples/rhino-migration/README.md), then run a scratch V8 project to catch a year value that still changes after parsing succeeds.
 
+[Build a weekly field report from a Sheets CSV](examples/weekly-field-report/README.md). Print completed shifts, check incomplete entries, and see the weekly total in English or French.
+
 [Read the latest water meter entry from Sheets in Node-RED](examples/meter-range/README.md). Try three fictional ranges first, then connect an existing private reader and keep dates, zero and stale values visible.
 
 [Preview two Home Assistant meter readings before adding a Sheets row](examples/meter-snapshot/README.md). The importable script preserves a real zero and asks for review when either tariff reading is unavailable.
