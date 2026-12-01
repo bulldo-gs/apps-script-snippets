@@ -13,6 +13,8 @@ Make an unpublished practice form for a fictional workshop. Give it three sectio
 3. Open a fresh preview, choose **Online**, then **Next**. Expect the calendar-invitation instructions followed by **Submit**. The room instructions should stay hidden. Stop at the button in both rehearsals.
 4. Move “Workshop code” below the attendance question within the opening section. Run the script again and repeat both previews. Try renaming a branch and running once more. The title check should stop before changing either route.
 
+If you edit locally with clasp, [insert the routing script or inspect each configured choice from VS Code](forms-routing-in-vscode.md).
+
 To adapt an existing three-section form, work on a private copy first. Update the question title, answer labels and section titles at the top of the script. It replaces navigation for those two answers and the first branch’s exit. Keep other routing questions out of the opening section and the first branch. The helper also stops for other dropdowns in those two sections because Apps Script only exposes the navigation getter for multiple-choice answers. The final section ends at the form’s Submit button.
 
 Google documents that a page break controls navigation after the page before it. An answer-based route takes precedence when the respondent completes its page. [PageBreakItem navigation](https://developers.google.com/apps-script/reference/forms/page-break-item#setGoToPage(PageNavigationType)) · [MultipleChoiceItem choices](https://developers.google.com/apps-script/reference/forms/multiple-choice-item#createChoice(String,PageBreakItem))
