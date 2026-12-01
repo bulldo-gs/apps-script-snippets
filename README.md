@@ -106,7 +106,7 @@ Calendar, Forms, and Slides.
 
 [Draw one survey line per trip in QGIS](examples/survey-legs/README.md). Project a waypoint table from Sheets, compare two trip lines against an interleaved control, and review ambiguous observations.
 
-[Enter a shop payout in GnuCash](examples/etsy-payout/README.md). Prepare balanced split transactions in Sheets and watch the clearing account empty when the transfer arrives.
+[Enter a shop payout in GnuCash](examples/etsy-payout/README.md). Prepare balanced split transactions in Sheets and watch the clearing account empty when the transfer arrives. [Settle a posted customer invoice when the processor withholds a fee](examples/etsy-payout/gnucash-invoice-processor-fee.md).
 
 [Check which workbook an earlier WooCommerce buyer can download](examples/woocommerce-workbook-revisions/README.md). Compare replacing a file with adding a second edition in a disposable shop.
 
