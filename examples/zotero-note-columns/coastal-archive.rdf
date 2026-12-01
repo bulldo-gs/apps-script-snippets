@@ -1,0 +1,46 @@
+<rdf:RDF
+ xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+ xmlns:z="http://www.zotero.org/namespaces/export#"
+ xmlns:bib="http://purl.org/net/biblio#"
+ xmlns:foaf="http://xmlns.com/foaf/0.1/"
+ xmlns:dcterms="http://purl.org/dc/terms/"
+ xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <bib:Book rdf:about="#item_1">
+        <z:itemType>book</z:itemType>
+        <bib:authors>
+            <rdf:Seq>
+                <rdf:li>
+                    <foaf:Person>
+                        <foaf:surname>Quill</foaf:surname>
+                        <foaf:givenName>Ada</foaf:givenName>
+                    </foaf:Person>
+                </rdf:li>
+            </rdf:Seq>
+        </bib:authors>
+        <dcterms:isReferencedBy rdf:resource="#item_4"/>
+        <dcterms:isReferencedBy rdf:resource="#item_3"/>
+        <dc:title>Harbor field ledger</dc:title>
+        <dc:date>2024</dc:date>
+    </bib:Book>
+    <bib:Memo rdf:about="#item_4">
+        <rdf:value>&lt;p&gt;=1+1&lt;/p&gt;&lt;p&gt;&lt;span class=&quot;citation&quot; data-citation=&quot;%7B%22citationItems%22%3A%5B%7B%22uris%22%3A%5B%22http%3A%2F%2Fzotero.org%2Fusers%2Flocal%2FOwMnaGh8%2Fitems%2FNYLXKES6%22%5D%2C%22locator%22%3A%228%22%2C%22itemData%22%3A%7B%22type%22%3A%22book%22%2C%22title%22%3A%22Harbor%20field%20ledger%22%2C%22author%22%3A%5B%7B%22family%22%3A%22Quill%22%2C%22given%22%3A%22Ada%22%7D%5D%2C%22issued%22%3A%7B%22date-parts%22%3A%5B%5B2024%5D%5D%7D%7D%7D%5D%2C%22properties%22%3A%7B%7D%7D&quot;&gt;(&lt;span class=&quot;citation-item&quot;&gt;Quill, 2024, p. 8&lt;/span&gt;)&lt;/span&gt;&lt;/p&gt;</rdf:value>
+    </bib:Memo>
+    <bib:Memo rdf:about="#item_3">
+        <rdf:value>&lt;p&gt;Gate A, &quot;west&quot; &amp;amp; east.&lt;/p&gt;&lt;p&gt;Second line.&lt;/p&gt;</rdf:value>
+    </bib:Memo>
+    <bib:Book rdf:about="#item_2">
+        <z:itemType>book</z:itemType>
+        <bib:authors>
+            <rdf:Seq>
+                <rdf:li>
+                    <foaf:Person>
+                        <foaf:surname>Quill</foaf:surname>
+                        <foaf:givenName>Ada</foaf:givenName>
+                    </foaf:Person>
+                </rdf:li>
+            </rdf:Seq>
+        </bib:authors>
+        <dc:title>Tide station inventory</dc:title>
+        <dc:date>2025</dc:date>
+    </bib:Book>
+</rdf:RDF>
