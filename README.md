@@ -97,6 +97,7 @@ Calendar, Forms, and Slides.
 |--------|--------------|-------------|
 | [`createCalendarEventFromRow.gs`](snippets/createCalendarEventFromRow.gs) | Turn spreadsheet rows into Google Calendar events (idempotent) | [Guide](https://bulldo.gs/create-a-calendar-event-from-a-spreadsheet-row-in-google-calendar/) |
 | [`listTodayEvents.gs`](snippets/listTodayEvents.gs) | List today's calendar events | [Guide](https://bulldo.gs/list-todays-calendar-events-in-google-calendar/) |
+| [`exportOccurrenceReport.gs`](snippets/exportOccurrenceReport.gs) | Export individual Google Calendar occurrences, including the original and current time of a moved meeting | [Worked example](https://bulldo.gs/sync-google-calendar-events-to-a-spreadsheet-in-google-sheets/?via=github_calendar_report#occurrence-report) |
 | [`createWeeklyStandup.gs`](snippets/createWeeklyStandup.gs) | Create a recurring event | [Guide](https://bulldo.gs/create-a-recurring-event-in-google-calendar/) |
 
 ### Forms
