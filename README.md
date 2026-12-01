@@ -25,7 +25,7 @@ Calendar, Forms, and Slides.
 | [`addCheckboxToCell.gs`](snippets/addCheckboxToCell.gs) | Insert checkboxes down a column | [Guide](https://bulldo.gs/add-a-checkbox-to-a-cell-in-google-sheets/) |
 | [`removeDuplicateRows.gs`](snippets/removeDuplicateRows.gs) | Remove duplicate rows | [Guide](https://bulldo.gs/remove-duplicate-rows-in-google-sheets/) |
 | [`setupHeader.gs`](snippets/setupHeader.gs) | Freeze the header row | [Guide](https://bulldo.gs/freeze-the-header-row-in-google-sheets/) |
-| [`deleteEmptyRows.gs`](snippets/deleteEmptyRows.gs) | Delete empty rows | [Guide](https://bulldo.gs/delete-empty-rows-in-google-sheets/) |
+| [`deleteEmptyRows.gs`](snippets/deleteEmptyRows.gs) | Preview empty rows before deleting them; preserve blank-display formulas | [Guide](https://bulldo.gs/delete-empty-rows-in-google-sheets/) |
 | [`getUniqueColumnValues.gs`](snippets/getUniqueColumnValues.gs) | Get unique values from a column | [Guide](https://bulldo.gs/get-unique-values-from-a-column-in-google-sheets/) |
 | [`getLastRowInColumn.gs`](snippets/getLastRowInColumn.gs) | Find the last row with data in a column | [Guide](https://bulldo.gs/find-the-last-row-with-data-in-a-column-in-google-sheets/) |
 | [`columnToLetter.gs`](snippets/columnToLetter.gs) | Convert a column number to a letter | [Guide](https://bulldo.gs/convert-a-column-number-to-a-letter-in-google-sheets/) |

@@ -1,17 +1,27 @@
-// Delete empty rows.
 // Walkthrough: https://bulldo.gs/delete-empty-rows-in-google-sheets/
-// Delete every fully-empty row in the active sheet.
-// Run from Extensions > Apps Script > Run.
-function deleteEmptyRows() {
-  var sheet = SpreadsheetApp.getActiveSheet();
-  var lastRow = sheet.getLastRow();
-  var lastCol = sheet.getLastColumn();
+// Try previewEmptyRows first, on a copy of a plain data tab with a header.
+function previewEmptyRows() {
+  return scanEmptyRows_(false);
+}
 
-  for (var i = lastRow; i >= 1; i--) {
-    var values = sheet.getRange(i, 1, 1, lastCol).getValues()[0];
-    var isEmpty = values.every(function(cell) { return cell === ''; });
-    if (isEmpty) {
-      sheet.deleteRow(i);
-    }
+function deleteEmptyRows() {
+  return scanEmptyRows_(true);
+}
+
+function scanEmptyRows_(remove) {
+  var sheet = SpreadsheetApp.getActiveSheet();
+  var width = sheet.getMaxColumns();
+  var rows = [];
+  for (var row = sheet.getLastRow(); row >= 2; row--) {
+    var cells = sheet.getRange(row, 1, 1, width);
+    if (!cells.isBlank() || cells.isPartOfMerge()) continue;
+    if (cells.getFormulas()[0].some(function(formula) { return formula !== ''; })) continue;
+    if (cells.getNotes()[0].some(function(note) { return note !== ''; })) continue;
+    rows.push(row);
+    if (remove) sheet.deleteRow(row);
   }
+  rows.reverse();
+  console.log((remove ? 'Deleted' : 'Would delete') + ' rows in ' +
+    sheet.getName() + ': ' + (rows.join(', ') || 'none'));
+  return rows;
 }
