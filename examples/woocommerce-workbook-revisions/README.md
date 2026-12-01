@@ -27,3 +27,7 @@ The [Blueprint](./blueprint.json) pins WordPress 7.1.5, PHP 8.3 and WooCommerce 
 On December 1, 2026, all five files offered by the native My Account screen matched the corresponding original ZIP byte for byte. Each successful download reduced that grant’s allowance by one and preserved its expiry. Gnumeric opened edition 2 and returned 4 and 0 for the two sample sessions. Store extensions, manual permission changes and subscription products can have different rules.
 
 [WooCommerce download settings and file updates](https://woocommerce.com/document/digital-downloadable-product-handling/) · [Merchant’s question about earlier orders](https://wordpress.org/support/topic/access-to-download-files-after-file-update/) · [WordPress Playground Blueprints](https://developer.wordpress.org/playground/blueprints/getting-started/)
+
+## Help a catalog manager check a variation import
+
+A Field cup comes in two finishes. A typo in the Ink variation’s parent SKU can leave the storefront offering only Moss, even when WooCommerce’s import summary counts both variations. [Check both rows in Sheets and rehearse the storefront repair](https://bulldo.gs/demos/woocommerce-variation-import/?utm_source=github&utm_medium=referral&utm_campaign=woocommerce-workbook-publishers). The exercise includes two reusable CSVs and a disposable WordPress Playground shop.
