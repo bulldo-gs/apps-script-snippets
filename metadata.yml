@@ -92,3 +92,34 @@
   about:
     - https://w3id.org/kim/hochschulfaechersystematik/n312
   datePublished: '2026-12-01'
+- creativeWorkStatus: Published
+  type: LearningResource
+  name: Rehearse the trigger handover / Ensaya el relevo del activador
+  description: >-
+    A bilingual, editable course chapter about handing over a scheduled Google
+    Apps Script job. Each language includes a roster scenario, questions, an
+    answer and a handover worksheet link. Course editors can import just the
+    English or Spanish chapter into Pressbooks and adapt the reviewer role.
+  id: https://bulldo.gs/demos/trigger-handover/publisher-edition.epub
+  creator:
+    - type: Organization
+      name: bulldo.gs
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage:
+    - en
+    - es
+  keywords:
+    - Apps Script
+    - Pressbooks
+    - trigger handover
+    - activadores instalables
+  educationalLevel:
+    - https://w3id.org/kim/educationalLevel/level_A
+  datePublished: '2026-12-01'
+  isPartOf:
+    - id: https://bulldo.gs/demos/trigger-handover/
+      name: Before the trigger owner leaves
+  about:
+    - https://w3id.org/kim/hochschulfaechersystematik/n71
+  learningResourceType:
+    - https://w3id.org/kim/hcrt/text
