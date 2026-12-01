@@ -98,6 +98,8 @@ Calendar, Forms, and Slides.
 
 ## Worked examples
 
+- [Which release kept 007 in the CSV?](https://bulldo.gs/jobs/tagged-export-check/) Clone a fictional Sheets exporter offline and compare the same item IDs across two Git tags before writing a support reply.
+
 - [Build a weekly report under your agency name](examples/agency-client-report/). Export two fictional clients separately and check the click-through rates before sharing a report.
 
 - [Compare two repeat-purchase model solvers](examples/repeat-purchase-fit/compare-starts.ipynb). [Read the executed results in Jupyter](https://nbviewer.org/github/bulldo-gs/apps-script-snippets/blob/ce70441b92d009890d9ffc30372709ef0cf7d666/examples/repeat-purchase-fit/compare-starts.ipynb) or inspect the [240-row practice sheet](examples/repeat-purchase-fit/repeat-purchase-weeks.csv), then run the notebook to see whether six initial fits agree.
