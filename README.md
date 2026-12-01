@@ -90,6 +90,8 @@ Calendar, Forms, and Slides.
 
 [Number OpenLyrics songs from a Google Sheet](examples/songbook-index/README.md). Add printed songbook entries such as `007` and `12b` to copies of existing songs and check the result in OpenLP.
 
+[Prepare an Omeka S multi-image item import in Google Sheets](examples/omeka-media/README.md). Combine nonadjacent source rows, preserve a text identifier such as `007` and verify file order in a practice collection.
+
 ## How to use
 
 1. For Sheets, open **Extensions → Apps Script**. For the branching example, open the script editor from the Form’s three-dot menu.
