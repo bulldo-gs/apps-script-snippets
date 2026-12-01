@@ -23,6 +23,10 @@ Open item `007` and compare the number and order of its files with the source ro
 
 A file browser sorts the fictional ledger scans as leaf 1, leaf 10, leaf 2. Open both sequences in Mirador and read the closing balance on the last leaf. The same three archive IDs give a different final page when the instructor changes their numeric order in Sheets. The [ledger reading-order exercise](https://bulldo.gs/demos/iiif-ledger/?utm_source=github&utm_medium=referral&utm_campaign=omeka-reading-order) includes the reusable manifests, original scans and a workbook that catches duplicate positions.
 
+## Prepare private research photos in Tropy
+
+If your records start in a local photo collection, the [Tropy photo-log import](../tropy-photo-import/) walks through two archive cards. The printable references let you check which photo is attached and identify what a second CSV import added.
+
 ## Reuse
 
 The original script, lesson and CSV text use this repository’s [MIT license](../../LICENSE). The CSV points to three bulldo.gs brand practice images that stand in for collection scans. They are available for this classroom import. The image files and brand marks have separate rights. Substitute your own permitted files when adapting the exercise to a collection.

@@ -144,6 +144,8 @@ Calendar, Forms, and Slides.
 
 [Prepare an Omeka S multi-image item import in Google Sheets](examples/omeka-media/README.md). Combine nonadjacent source rows, preserve a text identifier such as `007` and verify file order in a practice collection.
 
+[Import a research photo log from Sheets into Tropy](./examples/tropy-photo-import/) and check the archive references before a repeat import.
+
 [Open the toaster repair notebook in Google Colab](https://colab.research.google.com/github/bulldo-gs/apps-script-snippets/blob/main/examples/repair-outcomes/toaster-repair-bounds.ipynb) or [read it here](examples/repair-outcomes/toaster-repair-bounds.ipynb). Decide whether a 53% repair claim holds when 67 outcomes are missing. Run the same four counts in the [companion Sheets exercise](https://bulldo.gs/demos/repair-outcomes/). The notebook and its Open Repair Alliance data use CC BY-SA 4.0.
 
 ## How to use
