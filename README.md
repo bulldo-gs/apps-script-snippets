@@ -102,6 +102,8 @@ Calendar, Forms, and Slides.
 
 [Number OpenLyrics songs from a Google Sheet](examples/songbook-index/README.md). Add printed songbook entries such as `007` and `12b` to copies of existing songs and check the result in OpenLP.
 
+[Stage three spreadsheet holdings as two Koha catalogue records](examples/koha-holdings/README.md). Keep text barcodes and branch assignments when two copies share a title ID. An editable Sheets function and offline MARCXML export are included.
+
 [Prepare an Omeka S multi-image item import in Google Sheets](examples/omeka-media/README.md). Combine nonadjacent source rows, preserve a text identifier such as `007` and verify file order in a practice collection.
 
 [Open the toaster repair notebook in Google Colab](https://colab.research.google.com/github/bulldo-gs/apps-script-snippets/blob/main/examples/repair-outcomes/toaster-repair-bounds.ipynb) or [read it here](examples/repair-outcomes/toaster-repair-bounds.ipynb). Decide whether a 53% repair claim holds when 67 outcomes are missing. Run the same four counts in the [companion Sheets exercise](https://bulldo.gs/demos/repair-outcomes/). The notebook and its Open Repair Alliance data use CC BY-SA 4.0.

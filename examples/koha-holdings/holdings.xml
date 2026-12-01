@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<collection xmlns="http://www.loc.gov/MARC21/slim">
+  <record>
+    <leader>00000nam a2200000 i 4500</leader>
+    <controlfield tag="001">M-01</controlfield>
+    <datafield tag="245" ind1="0" ind2="0"><subfield code="a">The Lantern Atlas</subfield></datafield>
+    <datafield tag="942" ind1=" " ind2=" "><subfield code="c">BOOK</subfield></datafield>
+    <datafield tag="952" ind1=" " ind2=" "><subfield code="a">MAIN</subfield><subfield code="b">MAIN</subfield><subfield code="p">0007</subfield><subfield code="y">BOOK</subfield></datafield>
+    <datafield tag="952" ind1=" " ind2=" "><subfield code="a">WEST</subfield><subfield code="b">WEST</subfield><subfield code="p">0008</subfield><subfield code="y">BOOK</subfield></datafield>
+  </record>
+  <record>
+    <leader>00000nam a2200000 i 4500</leader>
+    <controlfield tag="001">M-02</controlfield>
+    <datafield tag="245" ind1="0" ind2="0"><subfield code="a">Reeds &amp; Rivers</subfield></datafield>
+    <datafield tag="942" ind1=" " ind2=" "><subfield code="c">BOOK</subfield></datafield>
+    <datafield tag="952" ind1=" " ind2=" "><subfield code="a">WEST</subfield><subfield code="b">WEST</subfield><subfield code="p">0231</subfield><subfield code="y">BOOK</subfield></datafield>
+  </record>
+</collection>

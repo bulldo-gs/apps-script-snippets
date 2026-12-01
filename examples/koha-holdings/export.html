@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export the practice holdings batch</title>
+<style>
+:root{color-scheme:light;font:17px/1.5 system-ui,sans-serif;color:#202621;background:#faf9f2}body{max-width:45rem;margin:4vh auto;padding:1rem}textarea{box-sizing:border-box;width:100%;min-height:12rem;padding:.7rem;border:1px solid #666;font:15px/1.5 ui-monospace,monospace}button,a{font:inherit}button{padding:.55rem 1rem;color:#fff;background:#283c32;border:0;border-radius:4px}button:focus-visible,a:focus-visible{outline:3px solid #935200;outline-offset:3px}#status{min-height:1.6rem}
+</style>
+<h1>Export the practice holdings batch</h1>
+<p>Paste the four columns from your training sheet, including the header. Each title ID forms one catalogue record. Each barcode adds a physical copy. The sheet stays on your device.</p>
+<label for="rows">Holdings table, copied from Sheets</label>
+<textarea id="rows" spellcheck="false">Title ID	Title	Barcode	Home branch
+M-01	The Lantern Atlas	0007	MAIN
+M-02	Reeds &amp; Rivers	0231	WEST
+M-01	The Lantern Atlas	0008	WEST</textarea>
+<p><button id="prepare" type="button">Check the holdings</button></p>
+<p id="status" role="status"></p>
+<p><a id="download" download="holdings.xml" hidden>Download the MARCXML batch</a></p>
+<script>
+/**
+ * Convert four columns of practice holdings into one MARCXML batch.
+ * @param {Array<Array<string>>} rows Title ID, title, barcode and home branch, including headers.
+ * @return {string} The complete MARCXML document.
+ * @customfunction
+ */
+function WORKSHOP_MARC_XML(rows) {
+  const headers = ['Title ID', 'Title', 'Barcode', 'Home branch'];
+  if (rows.length < 2 || rows[0].length !== headers.length ||
+      headers.some((name, i) => rows[0][i] !== name)) {
+    throw new Error('Select the four workshop columns, including their headers and at least one holding.');
+  }
+  const titles = new Map();
+  const seen = new Set();
+  for (let index = 1; index < rows.length; index++) {
+    const row = rows[index];
+    if (row.length !== 4 || row.some(value => typeof value !== 'string' || !value ||
+        value !== value.trim() || /[\u0000-\u001F\uFFFE\uFFFF]/.test(value))) {
+      throw new Error('Check row ' + (index + 1) + '. Each value must be plain text with no surrounding spaces or control characters.');
+    }
+    const [id, title, barcode, branch] = row;
+    if (seen.has(barcode)) throw new Error('Repeated barcode on row ' + (index + 1) + '.');
+    seen.add(barcode);
+    if (!['MAIN', 'WEST'].includes(branch)) throw new Error('Use the practice branch MAIN or WEST.');
+    if (!titles.has(id)) titles.set(id, { title, holdings: [] });
+    const record = titles.get(id);
+    if (record.title !== title) throw new Error('One title ID has two different titles. Review row ' + (index + 1) + '.');
+    record.holdings.push({ barcode, branch });
+  }
+  const escape = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const sub = (code, value) => '<subfield code="' + code + '">' + escape(value) + '</subfield>';
+  const field = (tag, ind1, ind2, contents) => '    <datafield tag="' + tag +
+    '" ind1="' + ind1 + '" ind2="' + ind2 + '">' + contents + '</datafield>';
+  const xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<collection xmlns="http://www.loc.gov/MARC21/slim">'];
+  for (const [id, record] of titles) {
+    xml.push('  <record>', '    <leader>00000nam a2200000 i 4500</leader>',
+      '    <controlfield tag="001">' + escape(id) + '</controlfield>',
+      field('245', '0', '0', sub('a', record.title)), field('942', ' ', ' ', sub('c', 'BOOK')));
+    for (const copy of record.holdings) {
+      xml.push(field('952', ' ', ' ', sub('a', copy.branch) + sub('b', copy.branch) +
+        sub('p', copy.barcode) + sub('y', 'BOOK')));
+    }
+    xml.push('  </record>');
+  }
+  xml.push('</collection>');
+  return xml.join('\n') + '\n';
+}
+
+let lastUrl;
+const rows=document.getElementById('rows');
+const statusLine=document.getElementById('status');
+const download=document.getElementById('download');
+function resetResult(){
+  if(lastUrl)URL.revokeObjectURL(lastUrl);
+  lastUrl=undefined;
+  download.hidden=true;
+  download.removeAttribute('href');
+  statusLine.textContent='';
+}
+rows.addEventListener('input',resetResult);
+document.getElementById('prepare').addEventListener('click',()=>{
+  resetResult();
+  try{
+    const lines=rows.value.replace(/\r\n?/g,'\n').replace(/\n$/,'').split('\n');
+    const table=lines.map(line=>line.split('\t').map(cell=>{
+      if(cell.startsWith('"')&&cell.endsWith('"'))return cell.slice(1,-1).replace(/""/g,'"');
+      return cell;
+    }));
+    const xml=WORKSHOP_MARC_XML(table);
+    const count=new Set(table.slice(1).map(row=>row[0])).size;
+    const copies=table.length-1;
+    lastUrl=URL.createObjectURL(new Blob([xml],{type:'application/xml;charset=utf-8'}));
+    download.href=lastUrl;download.hidden=false;
+    statusLine.textContent=count+' catalogue '+(count===1?'record':'records')+' and '+copies+' physical '+(copies===1?'copy':'copies')+'. Compare these counts with the Koha staging report.';
+  }catch(error){statusLine.textContent=error.message;}
+});
+</script></html>
