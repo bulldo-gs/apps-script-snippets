@@ -1,0 +1,40 @@
+{
+  "@context": "https://tropy.org/v1/contexts/template.jsonld",
+  "@id": "https://bulldo.gs/demos/tropy-photo-import/archive-card.ttp",
+  "@type": "https://tropy.org/v1/tropy#Template",
+  "type": "https://tropy.org/v1/tropy#Item",
+  "name": "Ferry Point archive card",
+  "version": "1.0.0",
+  "domain": [],
+  "creator": "bulldo.gs",
+  "description": "Match a reading-room photo to its original call number and archive box.",
+  "field": [
+    {
+      "property": "http://purl.org/dc/elements/1.1/title",
+      "label": "Item title",
+      "datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "hint": "Transcribe the heading on the card.",
+      "isRequired": false,
+      "isConstant": false,
+      "value": null
+    },
+    {
+      "property": "http://purl.org/dc/elements/1.1/identifier",
+      "label": "Archive reference",
+      "datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "hint": "Preserve all digits, including leading zeros.",
+      "isRequired": false,
+      "isConstant": false,
+      "value": null
+    },
+    {
+      "property": "https://tropy.org/v1/tropy#box",
+      "label": "Box",
+      "datatype": "http://www.w3.org/2001/XMLSchema#string",
+      "hint": "Copy the box number exactly.",
+      "isRequired": false,
+      "isConstant": false,
+      "value": null
+    }
+  ]
+}
