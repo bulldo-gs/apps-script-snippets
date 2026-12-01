@@ -13,3 +13,7 @@ python make_lists.py assembly-plan.csv vendor-position.csv new-lists
 ```
 
 The layout is a fictional assembly exercise with five footprints and no routed circuit. The interactive file was produced with [InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom). Its MIT notice is included.
+
+## Match a connector to the coordinator’s register
+
+For a separate orientation check, [compare the coordinator’s four-row pin map with the rotated PCB](https://bulldo.gs/demos/receiving-check/?utm_source=github&utm_medium=workshop&utm_campaign=pcm-pin-map#connector-pin-map). Use the pad ID to look up its signal after a 180° turn. The same exercise includes an installable fictional footprint in the bulldo.gs KiCad training repository.
