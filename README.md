@@ -187,3 +187,7 @@ For the [toaster repair notebook](examples/repair-outcomes/toaster-repair-bounds
 
 Snippets should be small, single-purpose, dependency-free, and documented with a
 one-line header comment that links to a walkthrough. PRs welcome.
+
+### English → Spanish translation workshop
+
+[Reuse approved spreadsheet sentences in OmegaT / Reutiliza frases aprobadas en OmegaT](examples/omegat-workshop/). Open the editable worksheet, check the changed quantity in OmegaT, then generate the corrected Spanish instructions.

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<tmx version="1.4">
+  <header creationtool="bulldo.gs workshop" creationtoolversion="1" segtype="sentence" adminlang="en" srclang="en" datatype="plaintext" o-tmf="OmegaT" />
+  <body>
+    <tu>
+      <tuv xml:lang="en">
+        <seg>Label the return envelope before the workshop.</seg>
+      </tuv>
+      <tuv xml:lang="es">
+        <seg>Etiqueta el sobre de devolución antes del taller.</seg>
+      </tuv>
+    </tu>
+    <tu>
+      <tuv xml:lang="en">
+        <seg>Place two blue cards beside the tray.</seg>
+      </tuv>
+      <tuv xml:lang="es">
+        <seg>Coloca dos tarjetas azules junto a la bandeja.</seg>
+      </tuv>
+    </tu>
+  </body>
+</tmx>
