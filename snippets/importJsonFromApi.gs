@@ -12,10 +12,10 @@ function importJsonFromApi() {
 
   var headers = ['id', 'name', 'username', 'email', 'phone'];
   var rows = data.map(function(obj) {
-    return headers.map(function(key) { return obj[key] || ''; });
+    return headers.map(function(key) { return obj[key] ?? ''; });
   });
 
   sheet.clearContents();
-  sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
-  sheet.getRange(2, 1, rows.length, headers.length).setValues(rows);
+  var table = [headers].concat(rows);
+  sheet.getRange(1, 1, table.length, headers.length).setValues(table);
 }
