@@ -2,7 +2,20 @@
 
 Ask your coding assistant, “Two copies of a library book have the same barcode in my import sheet. Which example can show what happens?” It can find the Koha example, read the exact Apps Script and run its comparison. The practice rows produce the message `Repeated barcode on row 3.`
 
-## Connect a local client
+## Install in Gemini CLI
+
+With Node.js 20 or newer, use the extension installer to connect the three examples in one step:
+
+```sh
+gemini extensions install https://github.com/bulldo-gs/apps-script-snippets
+gemini mcp list
+```
+
+Review the install prompt. The list should show **bulldogs-workspace-examples** as connected. Ask Gemini which example demonstrates a reused library barcode, or use the client-independent practice cases below. To remove the extension, run `gemini extensions uninstall bulldogs-workspace-examples`.
+
+The extension includes the locked server dependencies and reads the same source and practice files as the standard setup. Its [third-party license notices](./GEMINI-NOTICES.txt) travel with that bundle. To reproduce it from a checkout, run `npm ci --ignore-scripts` and `npm run build:gemini` in `mcp-examples`. The build fetches the pinned esbuild tool if needed.
+
+## Connect another local client
 
 Install Node.js 20 or newer, then clone the complete examples repository. The server loads the workshops and their original practice files from this checkout.
 

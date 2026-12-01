@@ -86,7 +86,7 @@ Calendar, Forms, and Slides.
 
 ## Rehearse examples in a coding assistant
 
-[Connect the local MCP server](mcp-examples/) to inspect the actual Apps Script and its sample rows. Try asking what happens if two library copies share a barcode, a cookbook editor withholds a recipe, or a field surveyor moves the trip column. The server runs the selected example on the included practice data.
+[Install the Gemini CLI extension or connect another MCP client](mcp-examples/) to inspect the actual Apps Script and its sample rows. Try asking what happens if two library copies share a barcode, a cookbook editor withholds a recipe, or a field surveyor moves the trip column. The server runs the selected example on the included practice data.
 
 ## Worked examples
 

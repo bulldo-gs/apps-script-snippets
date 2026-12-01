@@ -1,0 +1,11 @@
+{
+  "name": "bulldogs-workspace-examples",
+  "version": "0.1.0",
+  "description": "Inspect Google Apps Script source and rehearse three spreadsheet workflows with their original practice rows.",
+  "mcpServers": {
+    "bulldogs-workspace-examples": {
+      "command": "node",
+      "args": ["${extensionPath}/mcp-examples/gemini-runtime.mjs"]
+    }
+  }
+}
