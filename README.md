@@ -126,6 +126,8 @@ Calendar, Forms, and Slides.
 
 ## Worked examples
 
+- [Switch scoreboard sides in OBS](examples/obs-score-desk/). Install a local Lua control, award the next point to the original competitor and switch the sides back.
+
 - [Which release kept 007 in the CSV?](https://bulldo.gs/jobs/tagged-export-check/) Clone a fictional Sheets exporter offline and compare the same item IDs across two Git tags before writing a support reply.
 
 - [Build a weekly report under your agency name](examples/agency-client-report/). Export two fictional clients separately and check the click-through rates before sharing a report.
