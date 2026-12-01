@@ -1,0 +1,29 @@
+meta {
+  name: Wrong shape
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{fixtureRoot}}/wrong-shape.json
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  const response = res.getBody();
+  const body = typeof response === 'string' ? JSON.parse(response) : response;
+
+  test("Reject an items object even when the response succeeded", function () {
+    expect(Array.isArray(body.items)).to.equal(false);
+    expect(body.items).to.have.property('account', 'Unsorted');
+  });
+}
+
+docs {
+  A successful HTTP status can still contain the wrong shape. This passing test confirms the example should stop before a sheet write.
+}

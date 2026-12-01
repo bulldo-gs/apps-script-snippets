@@ -1,0 +1,6 @@
+{
+  "version": "1",
+  "name": "Check a JSON response for Google Sheets",
+  "type": "collection",
+  "ignore": ["node_modules", ".git"]
+}

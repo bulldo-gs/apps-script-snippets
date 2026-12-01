@@ -90,6 +90,8 @@ Calendar, Forms, and Slides.
 
 ## Worked examples
 
+- [Inspect a wrapped API response in Bruno](examples/bruno-sheets-import/). Preview three JSON responses before choosing what goes into a Google Sheet.
+
 [Draw one survey line per trip in QGIS](examples/survey-legs/README.md). Project a waypoint table from Sheets, compare two trip lines against an interleaved control, and review ambiguous observations.
 
 [Enter a shop payout in GnuCash](examples/etsy-payout/README.md). Prepare balanced split transactions in Sheets and watch the clearing account empty when the transfer arrives.

@@ -1,0 +1,29 @@
+meta {
+  name: Empty result
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{fixtureRoot}}/empty.json
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  const response = res.getBody();
+  const body = typeof response === 'string' ? JSON.parse(response) : response;
+
+  test("Accept an empty items list", function () {
+    expect(Array.isArray(body.items)).to.equal(true);
+    expect(body.items).to.have.length(0);
+  });
+}
+
+docs {
+  An empty array is a valid response. The preview contains only the three column headings. Decide separately whether an empty refresh should replace existing data.
+}
