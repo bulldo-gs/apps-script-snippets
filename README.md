@@ -86,6 +86,8 @@ Calendar, Forms, and Slides.
 
 ## Worked examples
 
+[Draw one survey line per trip in QGIS](examples/survey-legs/README.md). Project a waypoint table from Sheets, compare two trip lines against an interleaved control, and review ambiguous observations.
+
 [Enter a shop payout in GnuCash](examples/etsy-payout/README.md). Prepare balanced split transactions in Sheets and watch the clearing account empty when the transfer arrives.
 
 [Check which workbook an earlier WooCommerce buyer can download](examples/woocommerce-workbook-revisions/README.md). Compare replacing a file with adding a second edition in a disposable shop.
