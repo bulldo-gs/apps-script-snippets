@@ -8,6 +8,14 @@ into the Apps Script editor (**Extensions → Apps Script**).
 Maintained by **[bulldo.gs](https://bulldo.gs)** — tools that gnaw through Google
 Workspace busywork.
 
+## Before merging exported scripts
+
+The [silent function override exercise](examples/function-overrides/) locates
+same-name top-level functions across explicitly selected .gs/.js files. Its
+MIT local parser reports names, files and lines without running or uploading
+project source. Try the original collision/fixed fixtures first; valid syntax
+and an intentional override remain distinct from a syntax error.
+
 ## Snippets
 
 31 copy-paste snippets across Google Sheets, Gmail, Drive, Docs,
