@@ -92,7 +92,7 @@ Calendar, Forms, and Slides.
 
 - [Build a weekly report under your agency name](examples/agency-client-report/). Export two fictional clients separately and check the click-through rates before sharing a report.
 
-- [Compare two repeat-purchase model solvers](examples/repeat-purchase-fit/compare-starts.ipynb). Inspect the [240-row practice sheet](examples/repeat-purchase-fit/repeat-purchase-weeks.csv), then run the notebook to see whether six initial fits agree.
+- [Compare two repeat-purchase model solvers](examples/repeat-purchase-fit/compare-starts.ipynb). [Read the executed results in Jupyter](https://nbviewer.org/github/bulldo-gs/apps-script-snippets/blob/ce70441b92d009890d9ffc30372709ef0cf7d666/examples/repeat-purchase-fit/compare-starts.ipynb) or inspect the [240-row practice sheet](examples/repeat-purchase-fit/repeat-purchase-weeks.csv), then run the notebook to see whether six initial fits agree.
 
 - [Inspect a wrapped API response in Bruno](examples/bruno-sheets-import/). Preview three JSON responses before choosing what goes into a Google Sheet.
 
