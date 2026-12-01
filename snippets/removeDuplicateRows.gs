@@ -1,19 +1,17 @@
-// Remove duplicate rows.
 // Walkthrough: https://bulldo.gs/remove-duplicate-rows-in-google-sheets/
-// removeDuplicates.gs — dedup active sheet, keep first occurrence
-// Run from Extensions > Apps Script, or bind to a trigger.
+/** @OnlyCurrentDoc */
 function removeDuplicateRows() {
-  var sheet = SpreadsheetApp.getActiveSheet();
-  var data = sheet.getDataRange().getValues();
-  var seen = new Set();
-  var unique = [];
-  for (var i = 0; i < data.length; i++) {
-    var key = data[i].join('|');
-    if (!seen.has(key)) {
-      seen.add(key);
-      unique.push(data[i]);
-    }
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  const source = book.getSheetByName('Data');
+  if (!source) throw new Error('Name your source tab Data or edit the source name in the script.');
+  if (book.getSheetByName('Dedup review')) {
+    throw new Error('A Dedup review tab already exists. Rename or discard it before making a new review.');
   }
-  sheet.clearContents();
-  sheet.getRange(1, 1, unique.length, unique[0].length).setValues(unique);
+  const lastRow = source.getLastRow();
+  if (lastRow < 3) throw new Error('Add a header and at least two data rows to compare.');
+
+  const review = book.insertSheet('Dedup review', {template: source});
+  const rows = review.getRange(2, 1, lastRow - 1, source.getLastColumn());
+  const kept = rows.removeDuplicates().getNumRows();
+  console.log('Dedup review: kept %s of %s data rows.', kept, lastRow - 1);
 }
