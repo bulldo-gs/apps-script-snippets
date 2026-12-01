@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Club cookbook proof · bulldo.gs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f0e7;color:#29231e;font:17px/1.55 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:32px clamp(18px,5vw,66px) 48px}h1,h2{font-family:Georgia,serif;line-height:1.06}h1{font-size:clamp(36px,8vw,70px);letter-spacing:-.045em;margin:0 0 10px}h2{font-size:26px;margin:24px 0 8px}header{border-top:7px solid #923127;padding-top:20px}.intro{max-width:60ch;margin:0 0 22px}label{display:block;font-weight:650;margin:12px 0 4px}textarea,input{width:100%;font:inherit;border:1px solid #837366;border-radius:3px;padding:8px 10px;color:#231e19;background:white}textarea{font:14px/1.45 monospace}button{background:#802b24;color:#fff;border:0;border-radius:3px;font:600 1rem/1.3 system-ui;padding:10px 15px;cursor:pointer}button:disabled{opacity:.42;cursor:default}div.actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.status{font-weight:600;color:#57342e}.example{font-size:14px;color:#4f443a}iframe{width:100%;height:500px;border:1px solid #9e8c76;background:white}a{color:#79291f}
+</style></head><body><main><header><h1>Club cookbook proof</h1><p class="intro">Turn approved responses from a Google Sheet into an editable cookbook. Recipes with the same title keep their own print credits.</p></header>
+<form id="form"><label for="title">Cookbook title</label><input id="title" value="The Maple Street Cookbook" maxlength="140" required>
+<label for="rows">Response sheet CSV</label><textarea id="rows" rows="8" spellcheck="false" required></textarea><p class="example">Use the sample or paste a Google Sheets CSV export, including the header. Mark a row <strong>Approved</strong> only after the contributor has agreed to the recipe and printed credit. Your entries stay in this browser.</p>
+<div class="actions"><button type="submit">Build proof</button><button type="button" id="save" disabled>Download editable proof</button></div></form><p id="status" class="status" role="status"></p><iframe title="Cookbook print preview" sandbox hidden></iframe>
+</main><script>
+/**
+ * Keep the recipes a cookbook editor has marked Approved, in submission order.
+ * Repeated titles remain separate. Pass the range including its header row.
+ * @param {Array<Array<string>>} rows Rows from the response sheet.
+ * @return {Array<Array<string>>} Title, credit, ingredients and directions.
+ * @customfunction
+ */
+function COOKBOOK_APPROVED(rows) {
+  const fields = ['Status', 'Recipe', 'Print credit', 'Ingredients', 'Directions'];
+  if (!Array.isArray(rows) || !Array.isArray(rows[0])) {
+    throw new Error('Select the response table, including the header row.');
+  }
+  const headers = rows[0].map(value => String(value).trim());
+  const columns = fields.map(field => {
+    const index = headers.indexOf(field);
+    if (index < 0 || headers.lastIndexOf(field) !== index) {
+      throw new Error('Use exactly one column named ' + field + '.');
+    }
+    return index;
+  });
+  const result = [fields.slice(1)];
+  for (let index = 1; index < rows.length; index++) {
+    const values = columns.map(column => String(rows[index][column] ?? '').trim());
+    if (values[0] !== 'Approved') continue;
+    const missing = values.findIndex((value, field) => field > 0 && value === '');
+    if (missing !== -1) {
+      throw new Error('Row ' + (index + 1) + ' is approved but has no ' + fields[missing] + '.');
+    }
+    result.push(values.slice(1));
+  }
+  return result;
+}
+
+const sample = "Status,Recipe,Print credit,Ingredients,Directions\nApproved,Orchard Toast,Robin North,\"1 slice of toast\n2 tablespoons apple butter\nA pinch of cinnamon\",\"Spread the apple butter on the warm toast.\nDust lightly with cinnamon and cut into triangles.\"\nWithheld,Kitchen notebook,Pat Lake,A private draft ingredient,A private draft instruction.\nApproved,Orchard Toast,Alex West,\"1 slice of toast\n2 tablespoons ricotta\n3 thin slices of pear\",\"Spoon the ricotta onto the toast.\nArrange the pear slices on top and serve.\"\n";
+function parseCSV(text) {
+  const records = [];
+  let row = [], field = '', quoted = false, closed = false;
+  text = text.replace(/^\uFEFF/, '').replace(/\r\n?/g,'\n');
+  for (let i=0;i<text.length;i++) {
+    const char = text[i];
+    if (quoted) {
+      if (char !== '"') {field+=char; continue;}
+      if (text[i+1] === '"') {field+='"'; i++; continue;}
+      quoted=false; closed=true; continue;
+    }
+    if (char === ',') {row.push(field); field=''; closed=false; continue;}
+    if (char === '\n') {row.push(field); records.push(row); row=[]; field=''; closed=false; continue;}
+    if (closed) throw Error('Unexpected text after a quoted CSV field. Export the sheet as CSV again.');
+    if (char === '"') {
+      if (field) throw Error('A CSV quote appears inside an unquoted field. Export the sheet as CSV again.');
+      quoted=true;
+    } else field+=char;
+  }
+  if (quoted) throw Error('A quoted CSV field is incomplete.');
+  if (field || row.length || closed) {row.push(field); records.push(row);}
+  return records;
+}
+const proofStyle = `@page{size:letter;margin:.72in}*{box-sizing:border-box}body{margin:0;color:#29231e;background:#eeeae4;font:18px/1.48 Georgia,serif}.tools{max-width:800px;margin:14px auto;padding:10px;font:15px/1.4 system-ui}button{padding:7px 10px;margin:3px;background:#802b24;color:white;border:0;border-radius:3px;font:inherit}.page{background:white;max-width:800px;margin:12px auto;padding:clamp(16px,5vw,54px);overflow-wrap:anywhere}.book{border-top:5px solid #923127;border-bottom:1px solid #aa9c90;padding:9px 0;margin:0 0 22px;color:#65362d;font:600 15px/1.3 system-ui;letter-spacing:.045em}h1{margin:0;font-size:clamp(30px,6vw,52px);line-height:1.06;letter-spacing:-.04em}.credit{margin:8px 0 25px;font-style:italic}h2{font-size:20px;line-height:1.2;margin:18px 0 6px}.lines{margin:0;white-space:pre-wrap}.lines,.credit{orphans:2;widows:2}h1,h2,.book{break-after:avoid}@media print{body{background:white;font-size:13pt}.tools{display:none}.page{padding:0;margin:0;max-width:none}.page+.page{break-before:page}h1{font-size:32pt}.book{font-size:10pt}} `;
+const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function downloadHTML(html, name) {
+  const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function makeProof(title, recipes, editable) {
+  const edit=editable?' contenteditable="plaintext-only"':'';
+  const article=recipes.map(([name,credit,ingredients,directions])=>`<article class="page"><p class="book"${edit}>${esc(title)}</p><h1${edit}>${esc(name)}</h1><p class="credit"${edit}>Contributed by ${esc(credit)}</p><h2>Ingredients</h2><p class="lines"${edit}>${esc(ingredients)}</p><h2>Directions</h2><p class="lines"${edit}>${esc(directions)}</p></article>`).join('');
+  const toolbar=editable?'<div class="tools">Click a title, credit or recipe to edit it. Save a revised copy to keep changes. <button id="save-edit">Save revised copy</button><button id="print">Print / save PDF</button></div>':'';
+  const controls=editable?'<scr'+'ipt>'+downloadHTML.toString()+'\ndocument.getElementById("save-edit").onclick=()=>downloadHTML("<!doctype html>\\n"+document.documentElement.outerHTML,"club-cookbook-revised.html");document.getElementById("print").onclick=()=>window.print();</scr'+'ipt>':'';
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>'+proofStyle+'</style></head><body>'+toolbar+'<main>'+article+'</main>'+controls+'</body></html>';
+}
+const form=document.getElementById('form'), rows=document.getElementById('rows'), nameField=document.getElementById('title'), save=document.getElementById('save'), frame=document.querySelector('iframe'), status=document.getElementById('status');
+rows.value=sample;
+let ready='';
+function clearProof(){ready='';save.disabled=true;frame.hidden=true;frame.removeAttribute('srcdoc');status.textContent='';}
+form.addEventListener('input',clearProof);
+form.addEventListener('submit',event=>{
+  event.preventDefault();clearProof();
+  try{
+    const title=nameField.value.trim();if(!title)throw Error('Enter a cookbook title.');
+    const selected=COOKBOOK_APPROVED(parseCSV(rows.value)).slice(1);
+    if(!selected.length) throw Error('No rows are marked Approved. Check the Status column.');
+    frame.srcdoc=makeProof(title,selected,false);frame.hidden=false;ready=makeProof(title,selected,true);
+    save.disabled=false;status.textContent=selected.length+' approved '+(selected.length===1?'recipe':'recipes')+' in this proof. Open the editable download to print or save a PDF.';
+  }catch(error){status.textContent=error.message;}
+});
+save.addEventListener('click',()=>{if(ready)downloadHTML(ready,'club-cookbook-proof.html')});
+form.requestSubmit();
+</script></body></html>
