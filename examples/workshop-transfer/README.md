@@ -4,6 +4,10 @@ Two people named Robin Vale booked December 12, 2026. Only the holder of order P
 
 Open [the conference desk rehearsal](https://bulldo.gs/demos/speaker-voucher-review/?via=pretix_topic#workshop-transfer) for the full kit and the two printable checklists.
 
+## When only one attendee gives a seat back
+
+A separate practice order has three free seats. Two people have the same name. [Reconcile a single free seat cancellation](https://bulldo.gs/demos/speaker-voucher-review/?via=pretix_topic#one-free-seat) with the two exported door lists and an editable workbook. Try removing the other Robin to see why the headcount alone can pass the wrong list.
+
 ## Reconcile the change
 
 1. Open door-check.xlsx in Excel or Calc, or import the workbook into a private Google Sheet. The Before Dec and Before Jan tabs show the dated check-in positions before the transfer. After Dec and After Jan show the corrected lists. Each tab contains one date’s list.
