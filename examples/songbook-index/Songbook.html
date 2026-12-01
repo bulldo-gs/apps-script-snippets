@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Number song files</title>
+<style>
+html{font:16px/1.5 system-ui;color:#17262a;background:#faf9f5}body{max-width:44rem;margin:1.2rem auto;padding:0 1.2rem}h1{font:2rem Georgia,serif}label{display:block;margin:1.2rem 0 .35rem;font-weight:650}textarea{box-sizing:border-box;width:100%;padding:.6rem;font:14px/1.5 monospace}button{font:inherit;padding:.45rem .85rem;margin:.5rem .4rem .4rem 0;background:#243b40;color:white;border:0;border-radius:4px}a{color:#135c6a}#status{font-weight:600}li{margin:.35rem 0}
+</style></head><body>
+<h1>Number song files</h1>
+<p>Add a printed collection and entry to copies of your OpenLyrics 0.8 songs. Choose UTF-8 XML files. Keep the source copies for your next edition.</p>
+<label for="index">1. Paste the three columns from Sheets, including their header</label>
+<textarea id="index" rows="5" spellcheck="false" placeholder="file&#9;songbook&#9;entry"></textarea>
+<button id="read" type="button" hidden>Use selected Sheets cells</button>
+<label for="files">2. Select the original XML files named in the index</label>
+<input id="files" type="file" accept=".xml,text/xml,application/xml" multiple>
+<p><button id="make" type="button">Prepare numbered copies</button></p>
+<p id="status" role="status" aria-live="polite"></p><ul id="downloads"></ul>
+<script>
+'use strict';
+const ns = 'http://openlyrics.info/namespace/2009/song';
+const byId = id => document.getElementById(id);
+const urls = [];
+function clearOutput() {
+  urls.splice(0).forEach(url => URL.revokeObjectURL(url));
+  byId('downloads').replaceChildren();
+  byId('status').textContent = '';
+}
+function readIndex(text) {
+  const records = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n');
+  if (records.shift() !== 'file\tsongbook\tentry') {
+    throw Error('Use the three-column header file, songbook, entry, separated by tabs.');
+  }
+  const files = new Map(), positions = new Map();
+  for (const [i, line] of records.entries()) {
+    if (!line.trim()) continue;
+    const cells = line.split('\t');
+    if (cells.length !== 3 || cells.some(value => !value.trim() || value !== value.trim() || /[\x00-\x1f]/.test(value))) {
+      throw Error('Check all three cells on row ' + (i + 2) + '. Remove edge spaces or embedded tabs.');
+    }
+    const [file, book, entry] = cells;
+    if (!/\.xml$/i.test(file) || /[\\/]/.test(file)) throw Error('Use the exact XML filename on row ' + (i + 2) + '.');
+    const position = JSON.stringify([book, entry]);
+    if (positions.has(position)) throw Error('Repeated entry ' + entry + ' in ' + book + '.');
+    positions.set(position, file);
+    const books = files.get(file) || new Map();
+    if (books.has(book)) throw Error('Two rows name the same song and collection: ' + file + '.');
+    books.set(book, entry);files.set(file, books);
+  }
+  if (!files.size) throw Error('Add at least one song row.');
+  return files;
+}
+function children(node, tag) {
+  return [...node.children].filter(el => el.namespaceURI === ns && el.localName === tag);
+}
+function numberSong(xml, filename, requested, taken) {
+  const encoding = xml.match(/^<\?xml\s[^?]*encoding=["']([^"']+)["']/i);
+  if (encoding && !/^utf-?8$/i.test(encoding[1])) throw Error('Use UTF-8 XML in ' + filename + '.');
+  if (/<!DOCTYPE\s/i.test(xml)) throw Error('Unsupported document type declaration in ' + filename + '.');
+  const doc = new DOMParser().parseFromString(xml, 'application/xml');
+  const song = doc.documentElement, props = children(song, 'properties');
+  if (doc.querySelector('parsererror') || song.namespaceURI !== ns || song.localName !== 'song' ||
+      song.getAttribute('version') !== '0.8' || props.length !== 1 || children(song, 'lyrics').length !== 1) {
+    throw Error('Expected one OpenLyrics 0.8 song in ' + filename + '.');
+  }
+  const groups = children(props[0], 'songbooks');
+  if (groups.length > 1) throw Error('Multiple songbooks containers in ' + filename + '.');
+  const group = groups[0] || doc.createElementNS(ns, 'songbooks'), books = new Map();
+  for (const el of children(group, 'songbook')) {
+    const book = el.getAttribute('name'), entry = el.getAttribute('entry') || '';
+    if (books.has(book)) throw Error('Repeated source collection in ' + filename + '.');
+    books.set(book, entry);
+  }
+  let changed = false;
+  for (const [book, entry] of requested) {
+    if (books.has(book)) {
+      if (books.get(book) !== entry) throw Error('Existing entry differs for ' + filename + ' in ' + book + '.');
+      continue;
+    }
+    const el = doc.createElementNS(ns, 'songbook');el.setAttribute('name', book);el.setAttribute('entry', entry);
+    group.append(el);books.set(book, entry);changed = true;
+  }
+  for (const [book, entry] of books) {
+    if (!entry) continue;
+    const location = JSON.stringify([book, entry]);
+    if (taken.has(location)) throw Error('Two input songs occupy ' + book + ' entry ' + entry + '.');
+    taken.set(location, filename);
+  }
+  if (!changed) return xml;
+  if (!groups.length) props[0].append(group);
+  song.setAttribute('modifiedIn', 'Songbook index');song.setAttribute('modifiedDate', new Date().toISOString());
+  return new XMLSerializer().serializeToString(doc);
+}
+async function prepare() {
+  clearOutput();const button = byId('make');button.disabled = true;
+  try {
+    const index = readIndex(byId('index').value), picked = [...byId('files').files];
+    const names = new Set(picked.map(f => f.name));
+    if (names.size !== picked.length || names.size !== index.size || [...index.keys()].some(n => !names.has(n))) {
+      throw Error('Pick exactly one XML file for every filename in the index.');
+    }
+    const taken = new Map(), outputs = [];
+    for (const file of picked) {
+      const xml = new TextDecoder('utf-8', {fatal:true}).decode(await file.arrayBuffer());
+      outputs.push([file.name, numberSong(xml, file.name, index.get(file.name), taken)]);
+    }
+    for (const [name, xml] of outputs) {
+      const url = URL.createObjectURL(new Blob([xml], {type:'application/xml;charset=utf-8'}));urls.push(url);
+      const a = document.createElement('a');a.href = url;a.download = name;a.textContent = name;
+      const li = document.createElement('li');li.append(a);byId('downloads').append(li);
+    }
+    byId('status').textContent = 'Ready. Download each copy into a new folder.';
+  } catch (err) { byId('status').textContent = err.message; }
+  finally { button.disabled = false; }
+}
+byId('make').onclick = prepare;
+byId('index').oninput = byId('files').onchange = clearOutput;
+if (typeof google !== 'undefined' && google.script && google.script.run) {
+  byId('read').hidden = false;
+  byId('read').onclick = () => google.script.run.withFailureHandler(err => {clearOutput();byId('status').textContent = err.message;})
+    .withSuccessHandler(rows => {
+      clearOutput();
+      if (rows.some(row => row.some(cell => /[\t\r\n]/.test(cell)))) {byId('status').textContent = 'Use one line of text per cell.';return;}
+      byId('index').value = rows.map(row => row.join('\t')).join('\n');
+    }).readSongbookSelection();
+}
+</script></body></html>
