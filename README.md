@@ -8,6 +8,20 @@ into the Apps Script editor (**Extensions → Apps Script**).
 Maintained by **[bulldo.gs](https://bulldo.gs)** — tools that gnaw through Google
 Workspace busywork.
 
+## Insert a function in Vim
+
+Clone the repository into Vim’s optional packages directory (Vim 8.1 or newer):
+
+```sh
+git clone --depth 1 https://github.com/bulldo-gs/apps-script-snippets.git \
+  ~/.vim/pack/bulldogs/opt/apps-script-snippets
+```
+
+Open your local Apps Script file. Run `:packadd apps-script-snippets`, then
+`:BulldogsSnippet columnToLetter` to insert the function at the next line.
+Type `:BulldogsSnippet ` and press Tab to choose another function. One undo
+restores your file. [Vim package help](doc/bulldogs.txt)
+
 ## Before merging exported scripts
 
 The [silent function override exercise](examples/function-overrides/) locates

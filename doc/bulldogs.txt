@@ -1,0 +1,31 @@
+*bulldogs.txt*  Insert Google Apps Script functions in Vim
+
+                                                     *bulldogs-snippets*
+With Vim 8.1 or newer, install this repository as an optional package:
+
+    git clone --depth 1 https://github.com/bulldo-gs/apps-script-snippets.git \
+      ~/.vim/pack/bulldogs/opt/apps-script-snippets
+
+In Vim, open a local .gs or .js file and load the package: >
+
+    :packadd apps-script-snippets
+<
+                                                    *:BulldogsSnippet*
+:BulldogsSnippet {name}
+    Insert the named function, source comments and walkthrough URL after
+    the cursor. An empty buffer receives just the snippet. Use command-line
+    Tab completion to choose a name from the repository's snippets/ directory.
+    One undo restores the prior buffer. Example: >
+
+        :BulldogsSnippet columnToLetter
+<
+    Try columnToLetter(27) in your local JavaScript runtime. It returns 'AA'.
+    Commands insert plain text. You can inspect and edit it before you save
+    your file or choose to sync your own project through clasp.
+
+To index this help file after installation: >
+
+    :helptags ~/.vim/pack/bulldogs/opt/apps-script-snippets/doc
+    :help bulldogs-snippets
+<
+vim:tw=78:ft=help:norl:
