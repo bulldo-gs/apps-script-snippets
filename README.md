@@ -84,6 +84,10 @@ Calendar, Forms, and Slides.
 |--------|--------------|-------------|
 | [`createDailyTrigger.gs`](snippets/createDailyTrigger.gs) | Run a script every day at a set time | [Guide](https://bulldo.gs/run-a-script-every-day-at-a-set-time-apps-script/) |
 
+## Worked examples
+
+[Rehearse a Sheets catalog import in the Firestore emulator](examples/firestore-catalog/README.md). Preserve a leading-zero SKU, then see what happens when one row of a two-row import would overwrite it.
+
 ## How to use
 
 1. For Sheets, open **Extensions → Apps Script**. For the branching example, open the script editor from the Form’s three-dot menu.
