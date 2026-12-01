@@ -22,6 +22,14 @@ Open your local Apps Script file. Run `:packadd apps-script-snippets`, then
 Type `:BulldogsSnippet ` and press Tab to choose another function. One undo
 restores your file. [Vim package help](doc/bulldogs.txt)
 
+## Diagnose a form-submit event
+
+If a confirmation handler expects `e.response` or `e.namedValues`, the [local submit-event skill](skills/apps-script-submit-event/SKILL.md) distinguishes two submission shapes, a manual editor invocation and incomplete evidence. Rehearse with field names only. Install it in the project where you want to use it:
+
+```sh
+npx skills add bulldo-gs/apps-script-snippets --skill apps-script-submit-event
+```
+
 ## Before handing a clasp project to a client
 
 [Install the clasp handoff hook](examples/clasp-handoff-check/) to check every file in the local upload preview against that client’s reviewed inventory. It names a missing menu and an unexpected test runner even when the file count stays the same.
