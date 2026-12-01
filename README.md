@@ -86,6 +86,8 @@ Calendar, Forms, and Slides.
 
 ## Worked examples
 
+[Preview two Home Assistant meter readings before adding a Sheets row](examples/meter-snapshot/README.md). The importable script preserves a real zero and asks for review when either tariff reading is unavailable.
+
 [Rehearse a Sheets catalog import in the Firestore emulator](examples/firestore-catalog/README.md). Preserve a leading-zero SKU, then see what happens when one row of a two-row import would overwrite it.
 
 [Number OpenLyrics songs from a Google Sheet](examples/songbook-index/README.md). Add printed songbook entries such as `007` and `12b` to copies of existing songs and check the result in OpenLP.

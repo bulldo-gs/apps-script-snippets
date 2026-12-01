@@ -1,0 +1,101 @@
+blueprint:
+  name: Preview two electricity meter totals for Google Sheets
+  description: >
+    Read two cumulative kWh sensors together. Run normally to preview.
+    Turn on Append this row for one run to send the two readings to the
+    Google Sheets integration. Invalid readings always stop before the append.
+  domain: script
+  homeassistant:
+    min_version: 2026.11.0
+  input:
+    tariff_one:
+      name: Tariff 1 cumulative meter
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              device_class: energy
+    tariff_two:
+      name: Tariff 2 cumulative meter
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              device_class: energy
+    sheet_entry:
+      name: Google Sheets integration
+      selector:
+        config_entry:
+          integration: google_sheets
+    worksheet:
+      name: Worksheet
+      description: Use a dedicated tab in the document created by this integration.
+      default: Meter snapshots
+      selector:
+        text: {}
+fields:
+  append_row:
+    name: Append this row
+    description: Leave off for a preview. Turn on to append once for this run.
+    default: false
+    selector:
+      boolean: {}
+mode: single
+sequence:
+  - variables:
+      first: !input tariff_one
+      second: !input tariff_two
+      tab: !input worksheet
+  - variables:
+      first_reading: "{{ states(first) }}"
+      second_reading: "{{ states(second) }}"
+      first_unit: "{{ state_attr(first, 'unit_of_measurement') }}"
+      second_unit: "{{ state_attr(second, 'unit_of_measurement') }}"
+      sampled_at: "{{ now().isoformat() }}"
+  - if:
+      - condition: template
+        value_template: >
+          {{ first == second or not (tab | trim) or
+             first_unit != 'kWh' or second_unit != 'kWh' or
+             state_attr(first, 'state_class') not in ['total', 'total_increasing'] or
+             state_attr(second, 'state_class') not in ['total', 'total_increasing'] or
+             not is_number(first_reading) or not is_number(second_reading) }}
+    then:
+      - variables:
+          result:
+            status: needs_review
+            message: Choose two distinct cumulative kWh sensors with numeric readings and a worksheet name.
+            tariff_1_state: "{{ first_reading }}"
+            tariff_2_state: "{{ second_reading }}"
+            tariff_1_unit: "{{ first_unit }}"
+            tariff_2_unit: "{{ second_unit }}"
+      - stop: Review the selected meters
+        response_variable: result
+  - variables:
+      row:
+        Sampled at: "{{ sampled_at }}"
+        Tariff 1 kWh: "{{ first_reading | float }}"
+        Tariff 2 kWh: "{{ second_reading | float }}"
+  - if:
+      - condition: template
+        value_template: "{{ append_row | default(false) is sameas true }}"
+    then:
+      - action: google_sheets.append_sheet
+        data:
+          config_entry: !input sheet_entry
+          worksheet: "{{ tab }}"
+          add_created_column: false
+          data: "{{ row }}"
+      - variables:
+          result:
+            status: appended
+            worksheet: "{{ tab }}"
+            row: "{{ row }}"
+    else:
+      - variables:
+          result:
+            status: preview
+            worksheet: "{{ tab }}"
+            row: "{{ row }}"
+  - stop: Return the snapshot
+    response_variable: result
