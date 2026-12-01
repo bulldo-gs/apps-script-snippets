@@ -86,6 +86,8 @@ Calendar, Forms, and Slides.
 
 ## Worked examples
 
+[Check which workbook an earlier WooCommerce buyer can download](examples/woocommerce-workbook-revisions/README.md). Compare replacing a file with adding a second edition in a disposable shop.
+
 [Check a local Apps Script file for legacy Rhino syntax](examples/rhino-migration/README.md), then run a scratch V8 project to catch a year value that still changes after parsing succeeds.
 
 [Preview two Home Assistant meter readings before adding a Sheets row](examples/meter-snapshot/README.md). The importable script preserves a real zero and asks for review when either tariff reading is unavailable.

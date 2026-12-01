@@ -1,0 +1,66 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Which workbook can an earlier buyer download?",
+    "author": "bulldo.gs"
+  },
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "7.1.5"
+  },
+  "login": true,
+  "landingPage": "/?pagename=workbook-revision-practice",
+  "steps": [
+    {
+      "step": "defineWpConfigConsts",
+      "consts": {
+        "DISABLE_WP_CRON": true,
+        "WP_ENVIRONMENT_TYPE": "local",
+        "BULLDOGS_WORKBOOK_LAB": true
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/workbook-lab-mail.php",
+      "data": "<?php\n// All addresses in this disposable practice shop are fictional.\nadd_filter('pre_wp_mail', '__return_true');\n"
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "url",
+        "url": "https://downloads.wordpress.org/plugin/woocommerce.11.3.1.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/workbook-lab-setup.php",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/bulldo-gs/apps-script-snippets/main/examples/woocommerce-workbook-revisions/setup.php"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/workbook-lab-workbook-v1.zip",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/bulldo-gs/apps-script-snippets/main/examples/woocommerce-workbook-revisions/workbook-v1.zip"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/workbook-lab-workbook-v2.zip",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/bulldo-gs/apps-script-snippets/main/examples/woocommerce-workbook-revisions/workbook-v2.zip"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/tmp/workbook-lab-setup.php';"
+    }
+  ]
+}
