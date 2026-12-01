@@ -36,3 +36,7 @@ Open correction-proof.fodt in Writer. It should contain exactly one card, C-02 w
 If a card has shipped, mark its current job and serial as shipped. For a missing card, use unaccounted. Both block replacement. Redeemed stock is also ineligible. Sorting the source spreadsheet never changes the ledger’s stored copy-to-code mapping. Keep one private ledger and its backup for each stock pool. Restrict access to the ledger, stock and print proofs, all of which can contain codes. The local exercise cannot inspect a physical press, independently verify destruction, or read redemption status from a music platform.
 
 Original practice files and software © bulldo.gs. MIT license included.
+
+## Prepare an unreleased two-disc recording
+
+If the label owns the master recordings but the release has no catalog entry, start with the studio’s handoff sheet. In the [offline disc-number rehearsal](https://bulldo.gs/demos/picard-edition-check/?via=music_business_label#private-disc-tags), both discs open with a track called “Return.” Picard initially guessed the second file was track 2. Load the three original practice FLACs, preview the filename pattern and check the two accepted disc numbers after saving. Keep the file with the incomplete name on hold until the label confirms it.
