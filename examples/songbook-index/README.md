@@ -2,7 +2,7 @@
 
 An editor has the songs and a printed index. Add the new book and its printed number to each matching OpenLyrics 0.8 song file. Keep the existing collection, titles, verses and formatting. The two sample songs and their lyrics were written for this kit.
 
-[Download the practice kit](songbook-index-kit.zip?raw=true) · [Übung auf Deutsch](uebung-de.md)
+[Download the practice kit](https://raw.githubusercontent.com/bulldo-gs/apps-script-snippets/b4c8bab88ce019cf624442d658ae5a1f674a9ff4/examples/songbook-index/songbook-index-kit.zip) · [Übung auf Deutsch](uebung-de.md)
 
 ## Try two songs
 
