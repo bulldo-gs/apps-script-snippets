@@ -1,0 +1,17 @@
+<main>
+  <h1>Which rows are ready?</h1>
+  <p>The practice clock reads January 4, 2027 at 10:30 p.m. in Toronto. UTC is already January 5.</p>
+  <table>
+    <caption>Practice rows from the Tasks sheet</caption>
+    <thead><tr><th>Row</th><th>Task</th><th>Due date</th><th>Reminder</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">2</th><td>Check supply list</td><td><input type="date" id="due-2" aria-label="Row 2 due date" value="2027-01-04" required></td><td id="state-2">READY</td></tr>
+      <tr><th scope="row">3</th><td>File count</td><td>2027-01-04</td><td id="state-3">SENT 2027-01-04</td></tr>
+      <tr><th scope="row">4</th><td>Inspect labels</td><td><input type="date" id="due-4" aria-label="Row 4 due date" value="2027-01-05" required></td><td id="state-4">READY</td></tr>
+    </tbody>
+  </table>
+  <p>Preview twice. Then change row 4 to January 4 and preview again.</p>
+  <div><button id="preview" type="button">Preview ready rows</button> <button id="simulate" type="button">Rehearse a send</button> <button id="reset" type="button">Reset</button></div>
+  <p id="result" role="status">Select Preview ready rows to start.</p>
+  <p>Rehearsing puts messages in a temporary practice outbox inside this example. Reset clears it. Nothing connects to Google or schedules mail.</p>
+</main>
