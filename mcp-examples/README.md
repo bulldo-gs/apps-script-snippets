@@ -4,14 +4,17 @@ Ask your coding assistant, “Two copies of a library book have the same barcode
 
 ## Install in Gemini CLI
 
-With Node.js 20 or newer, use the extension installer to connect the three examples in one step:
+With Node.js 20 or newer and Gemini CLI installed, clone the public source and install that directory. The extension includes its dependencies.
 
 ```sh
-gemini extensions install https://github.com/bulldo-gs/apps-script-snippets
+git clone https://github.com/bulldo-gs/apps-script-snippets.git
+gemini extensions install ./apps-script-snippets
 gemini mcp list
 ```
 
-Review the install prompt. The list should show **bulldogs-workspace-examples** as connected. Ask Gemini which example demonstrates a reused library barcode, or use the client-independent practice cases below. To remove the extension, run `gemini extensions uninstall bulldogs-workspace-examples`.
+Review the folder and extension prompts for your clone. The list should show **bulldogs-workspace-examples** as connected. Ask Gemini which example demonstrates a reused library barcode, or use the client-independent practice cases below. To remove the extension, run `gemini extensions uninstall bulldogs-workspace-examples`.
+
+Gemini CLI 0.71.1 rejected a direct Git-URL install during its Git configuration check on our Linux test host. Installing the cloned directory worked with a fresh Gemini profile. To pick up a later revision of a local installation, update your clone and reinstall it.
 
 The extension includes the locked server dependencies and reads the same source and practice files as the standard setup. Its [third-party license notices](./GEMINI-NOTICES.txt) travel with that bundle. To reproduce it from a checkout, run `npm ci --ignore-scripts` and `npm run build:gemini` in `mcp-examples`. The build fetches the pinned esbuild tool if needed.
 
