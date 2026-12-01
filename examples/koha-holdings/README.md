@@ -44,3 +44,9 @@ The example handles a new practice collection with MARC21 item mappings. Updatin
 [Koha cataloguing manual](https://koha-community.org/manual/latest/en/html/cataloging.html) · [Koha's spreadsheet migration walkthrough](https://koha-community.org/manual/23.05/en/html/third_party_software.html)
 
 Original materials by bulldo.gs. See LICENSE.txt.
+
+## Return a camera bag with a same-name memory card
+
+[Practice checking a camera kit back in](https://bulldo.gs/demos/koha-workshop/kit-return/). A standalone tripod can return while staff still have the camera bag at the desk. Try scanning `SD-B` for a bag that needs `SD-A`. Both items have the catalogue title “Memory card”. Read the two exact tags before confirming the native return.
+
+The exercise includes a printable CSV desk card and a MARCXML training batch with four titles and six fictional barcodes. Use the included Koha bundle-membership query to verify which bag owns each card, then record the condition inspection separately.
