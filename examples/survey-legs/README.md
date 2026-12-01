@@ -39,3 +39,7 @@ Open `survey-rehearsal.xlsx` in Google Sheets. On **Waypoints**, change an input
 [QGIS Points to path reference](https://docs.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/vectorcreation.html#points-to-path) · [bulldo.gs map workbench](https://bulldo.gs/demos/umap-public-markers/#survey-legs).
 
 Original model, fixtures, print proof and script © 2026 bulldo.gs. MIT license in `LICENSE`.
+
+## Before you draw the trip lines
+
+[Check two valid coordinates against the survey area](https://bulldo.gs/demos/umap-public-markers/#survey-area). Swapping X and Y keeps the point count at two while moving both outside the practice area. The second Resource Sharing collection is **Review survey points against an area**. Use the workbook, two-point CSV and boundary polygon to distinguish a swapped pair from a legitimate offsite stop.
