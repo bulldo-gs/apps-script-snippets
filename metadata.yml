@@ -62,3 +62,33 @@
       name: Find images to review for alt text in Google Slides
   about:
     - https://w3id.org/kim/hochschulfaechersystematik/n0
+- creativeWorkStatus: Published
+  type: LearningResource
+  name: Who led in batting average?
+  description: >-
+    An introductory statistics exercise using two seasons of batting data from
+    two batters. Students compare each season, pool hits and at-bats, and give
+    both seasons equal weight. A slider changes one denominator to reveal when
+    the leader changes. Includes an editable Vega-Lite chart, spreadsheet-ready
+    counts, and instructor answers.
+  id: https://bulldo.gs/demos/batting-averages/
+  creator:
+    - type: Organization
+      name: bulldo.gs
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage:
+    - en
+  keywords:
+    - Simpson's paradox
+    - weighted averages
+    - introductory statistics
+    - Vega-Lite
+    - spreadsheets
+    - baseball
+  learningResourceType:
+    - https://w3id.org/kim/hcrt/drill_and_practice
+  educationalLevel:
+    - https://w3id.org/kim/educationalLevel/level_A
+  about:
+    - https://w3id.org/kim/hochschulfaechersystematik/n312
+  datePublished: '2026-12-01'
