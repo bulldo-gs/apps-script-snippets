@@ -90,6 +90,8 @@ Calendar, Forms, and Slides.
 
 [Check a local Apps Script file for legacy Rhino syntax](examples/rhino-migration/README.md), then run a scratch V8 project to catch a year value that still changes after parsing succeeds.
 
+[Read the latest water meter entry from Sheets in Node-RED](examples/meter-range/README.md). Try three fictional ranges first, then connect an existing private reader and keep dates, zero and stale values visible.
+
 [Preview two Home Assistant meter readings before adding a Sheets row](examples/meter-snapshot/README.md). The importable script preserves a real zero and asks for review when either tariff reading is unavailable.
 
 [Rehearse a Sheets catalog import in the Firestore emulator](examples/firestore-catalog/README.md). Preserve a leading-zero SKU, then see what happens when one row of a two-row import would overwrite it.

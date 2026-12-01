@@ -1,0 +1,139 @@
+[
+  {
+    "id": "a779000000000001",
+    "type": "tab",
+    "label": "Latest water reading",
+    "disabled": false,
+    "info": "Try a fictional range with any of the three manual buttons. Read the date, units and status in the Debug sidebar."
+  },
+  {
+    "id": "a779000000000010",
+    "type": "inject",
+    "z": "a779000000000001",
+    "name": "Out of order · zero",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "zero",
+    "payloadType": "str",
+    "x": 140,
+    "y": 80,
+    "wires": [
+      [
+        "a779000000000002"
+      ]
+    ]
+  },
+  {
+    "id": "a779000000000011",
+    "type": "inject",
+    "z": "a779000000000001",
+    "name": "Eight days old",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "stale",
+    "payloadType": "str",
+    "x": 140,
+    "y": 130,
+    "wires": [
+      [
+        "a779000000000002"
+      ]
+    ]
+  },
+  {
+    "id": "a779000000000012",
+    "type": "inject",
+    "z": "a779000000000001",
+    "name": "Missing readings",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "empty",
+    "payloadType": "str",
+    "x": 140,
+    "y": 180,
+    "wires": [
+      [
+        "a779000000000002"
+      ]
+    ]
+  },
+  {
+    "id": "a779000000000002",
+    "type": "function",
+    "z": "a779000000000001",
+    "name": "Make fictional range",
+    "func": "const day = age => new Date(Date.now() - age * 86400000).toISOString().slice(0, 10);\nconst header = [\"Reading date\", \"Water m³\"];\nconst choices = {\n    zero: [header, [day(1), \"0\"], [day(0), \"\"], [day(3), \"11.25\"], [day(0), \"offline\"]],\n    stale: [header, [day(8), \"14.5\"]],\n    empty: [header, [day(1)], [day(0), \"\"]]\n};\nreturn {payload: choices[msg.payload]};",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 370,
+    "y": 130,
+    "wires": [
+      [
+        "a779000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "a779000000000003",
+    "type": "function",
+    "z": "a779000000000001",
+    "name": "Select latest valid reading",
+    "func": "// Input: one header row and the values of a single meter in cubic metres.\nconst rows = msg.payload;\nconst dayMs = 86400000;\nconst today = Math.floor(Date.now() / dayMs);\nconst header = [\"Reading date\", \"Water m³\"];\nfunction review(reason, skippedRows = 0) {\n    return {payload: {status: \"review\", reason, skippedRows}};\n}\nif (!Array.isArray(rows) || !Array.isArray(rows[0]) ||\n    rows[0].length !== 2 || !header.every((value, i) => rows[0][i] === value)) {\n    return review(\"Expected two columns headed Reading date and Water m³\");\n}\nlet latest = null;\nlet conflict = false;\nlet skippedRows = 0;\nfor (const row of rows.slice(1)) {\n    if (!Array.isArray(row) || row.length !== 2) { skippedRows++; continue; }\n    const [date, raw] = row;\n    const value = typeof raw === \"string\" && /^(?:0|[1-9]\\d*)(?:\\.\\d+)?$/.test(raw)\n        ? Number(raw) : raw;\n    if (typeof date !== \"string\" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date) ||\n        typeof value !== \"number\" || !Number.isFinite(value) || value < 0) {\n        skippedRows++; continue;\n    }\n    const time = Date.parse(date + \"T00:00:00Z\");\n    if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== date ||\n        time / dayMs > today) { skippedRows++; continue; }\n    if (!latest || date > latest.date) {\n        latest = {date, value, ageDays: today - time / dayMs};\n        conflict = false;\n    } else if (date === latest.date && value !== latest.value) {\n        conflict = true;\n    }\n}\nif (!latest) return review(\"No dated nonnegative reading in this range\", skippedRows);\nif (conflict) return review(\"Different readings share the latest valid date\", skippedRows);\nreturn {payload: {\n    status: latest.ageDays > 7 ? \"stale\" : \"current\",\n    date: latest.date, value: latest.value, unit: \"m³\",\n    ageDays: latest.ageDays, skippedRows\n}};\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 620,
+    "y": 130,
+    "wires": [
+      [
+        "a779000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "a779000000000004",
+    "type": "debug",
+    "z": "a779000000000001",
+    "name": "Reading and status",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 860,
+    "y": 130,
+    "wires": []
+  }
+]
