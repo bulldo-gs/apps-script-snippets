@@ -43,3 +43,7 @@ Original model, fixtures, print proof and script © 2026 bulldo.gs. MIT license 
 ## Before you draw the trip lines
 
 [Check two valid coordinates against the survey area](https://bulldo.gs/demos/umap-public-markers/#survey-area). Swapping X and Y keeps the point count at two while moving both outside the practice area. The second Resource Sharing collection is **Review survey points against an area**. Use the workbook, two-point CSV and boundary polygon to distinguish a swapped pair from a legitimate offsite stop.
+
+## GPX-Aufzeichnungen mit Unterbrechung
+
+[Die Lücke im GPX-Track prüfen](https://bulldo.gs/demos/umap-public-markers/?via=qgis_trackluecke#gpx-trackluecke). Vier Messpunkte können einen Track mit zwei getrennten Abschnitten bilden. Öffne die beiden Exporte im Feldeditor und vergleiche die aufgezeichnete Strecke mit der künstlichen Verbindung.
