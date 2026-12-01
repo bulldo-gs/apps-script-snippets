@@ -110,6 +110,12 @@ Calendar, Forms, and Slides.
 Need a custom variant from one sentence? [Gnaw](https://bulldo.gs/gnaw) writes the
 Apps Script for you — fields, triggers, and edge cases handled.
 
+## Citing the software and the repair data
+
+For the Apps Script library, choose **Cite this repository** on GitHub, or use [CITATION.cff](CITATION.cff). Cite **bulldo.gs** as the organizational author of *apps-script-snippets*. Include the commit you used if readers need to reproduce a particular result.
+
+For the [toaster repair notebook](examples/repair-outcomes/toaster-repair-bounds.ipynb), credit the Open Repair Alliance and its contributing partners for the October 2026 data, and bulldo.gs for the filtering, counts and teaching exercise. The notebook links to the source release, pinned data revision, counting script and CC BY-SA 4.0 terms.
+
 ## License
 
 [MIT](LICENSE) © bulldo.gs — use freely; attribution appreciated.

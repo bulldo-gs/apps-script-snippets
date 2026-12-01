@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the snippets. The repair notebook credits its source data separately."
+type: software
+title: apps-script-snippets
+authors:
+  - name: bulldo.gs
+    website: https://bulldo.gs
+repository-code: https://github.com/bulldo-gs/apps-script-snippets
+url: https://github.com/bulldo-gs/apps-script-snippets
+license: MIT
