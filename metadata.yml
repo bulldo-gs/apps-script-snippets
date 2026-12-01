@@ -1,31 +1,64 @@
-creativeWorkStatus: Published
-type: LearningResource
-name: Which slide image needs a description?
-description: >-
-  An editable, one-question H5P exercise for instructors teaching accessible
-  presentations. Learners decide how a screen reader user would find a workshop
-  entrance when one slide contains a floor plan and another has a decorative
-  strip. Each choice includes feedback. Open the activity in Lumi or a course
-  with H5P Multiple Choice 1.16.
-id: https://bulldo.gs/demos/which-slide-image-needs-a-description.h5p
-creator:
-  - type: Organization
-    name: bulldo.gs
-license: https://creativecommons.org/licenses/by/4.0/
-inLanguage:
-  - en
-keywords:
-  - slide accessibility
-  - alternative text
-  - accessible teaching
-  - H5P
-learningResourceType:
-  - https://w3id.org/kim/hcrt/drill_and_practice
-educationalLevel:
-  - https://w3id.org/kim/educationalLevel/level_A
-datePublished: '2026-12-01'
-isPartOf:
-  - id: https://bulldo.gs/field-notes/review-image-descriptions-google-slides/
-    name: Find images to review for alt text in Google Slides
-about:
-  - https://w3id.org/kim/hochschulfaechersystematik/n0
+- creativeWorkStatus: Published
+  type: LearningResource
+  name: Which slide image needs a description?
+  description: >-
+    An editable, one-question H5P exercise for instructors teaching accessible
+    presentations. Learners decide how a screen reader user would find a workshop
+    entrance when one slide contains a floor plan and another has a decorative
+    strip. Each choice includes feedback. Open the activity in Lumi or a course
+    with H5P Multiple Choice 1.16.
+  id: https://bulldo.gs/demos/which-slide-image-needs-a-description.h5p
+  creator:
+    - type: Organization
+      name: bulldo.gs
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage:
+    - en
+  keywords:
+    - slide accessibility
+    - alternative text
+    - accessible teaching
+    - H5P
+  learningResourceType:
+    - https://w3id.org/kim/hcrt/drill_and_practice
+  educationalLevel:
+    - https://w3id.org/kim/educationalLevel/level_A
+  datePublished: '2026-12-01'
+  isPartOf:
+    - id: https://bulldo.gs/field-notes/review-image-descriptions-google-slides/
+      name: Find images to review for alt text in Google Slides
+  about:
+    - https://w3id.org/kim/hochschulfaechersystematik/n0
+- creativeWorkStatus: Published
+  type: LearningResource
+  name: Welches Folienbild braucht einen Alternativtext?
+  description: >-
+    Eine bearbeitbare H5P-Übung zur barrierefreien Hochschullehre. An zwei Seminarfolien
+    entscheiden Lernende, welche Information ein Screenreader vorlesen muss, damit eine
+    Person den richtigen Eingang findet. Jede Antwort wird begründet. Zur Bearbeitung
+    in Lumi Desktop oder in einem Kurs mit H5P Multiple Choice 1.16.
+  id: https://bulldo.gs/demos/welches-folienbild-braucht-einen-alternativtext.h5p
+  creator:
+    - type: Organization
+      name: bulldo.gs
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage:
+    - de
+  keywords:
+    - Alternativtext
+    - barrierefreie Präsentationen
+    - Hochschuldidaktik
+    - H5P
+  learningResourceType:
+    - https://w3id.org/kim/hcrt/drill_and_practice
+  educationalLevel:
+    - https://w3id.org/kim/educationalLevel/level_A
+  datePublished: '2026-12-01'
+  isBasedOn:
+    - id: https://bulldo.gs/demos/which-slide-image-needs-a-description.h5p
+      name: Which slide image needs a description?
+  isPartOf:
+    - id: https://bulldo.gs/field-notes/review-image-descriptions-google-slides/
+      name: Find images to review for alt text in Google Slides
+  about:
+    - https://w3id.org/kim/hochschulfaechersystematik/n0
