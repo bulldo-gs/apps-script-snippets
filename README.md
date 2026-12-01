@@ -120,7 +120,7 @@ Calendar, Forms, and Slides.
 
 - [Build a weekly report under your agency name](examples/agency-client-report/). Export two fictional clients separately and check the click-through rates before sharing a report.
 
-- [Compare two repeat-purchase model solvers](examples/repeat-purchase-fit/compare-starts.ipynb). [Read the executed results in Jupyter](https://nbviewer.org/github/bulldo-gs/apps-script-snippets/blob/6e17dd4b33a7d51c234f282f3205871fbd8e9961/examples/repeat-purchase-fit/compare-starts.ipynb) or inspect the [240-row practice sheet](examples/repeat-purchase-fit/repeat-purchase-weeks.csv), then run the notebook to see whether six initial fits agree. If you have individual orders, start with the [same-day purchase exercise](https://nbviewer.org/github/bulldo-gs/apps-script-snippets/blob/6e17dd4b33a7d51c234f282f3205871fbd8e9961/examples/repeat-purchase-fit/count-purchase-periods.ipynb).
+- [Compare two repeat-purchase model solvers](examples/repeat-purchase-fit/compare-starts.ipynb). [Read the executed results in Jupyter](https://nbviewer.org/urls/rawcdn.githack.com/bulldo-gs/apps-script-snippets/6e17dd4b33a7d51c234f282f3205871fbd8e9961/examples/repeat-purchase-fit/compare-starts.ipynb) or inspect the [240-row practice sheet](examples/repeat-purchase-fit/repeat-purchase-weeks.csv), then run the notebook to see whether six initial fits agree. If you have individual orders, start with the [same-day purchase exercise](https://nbviewer.org/urls/rawcdn.githack.com/bulldo-gs/apps-script-snippets/6e17dd4b33a7d51c234f282f3205871fbd8e9961/examples/repeat-purchase-fit/count-purchase-periods.ipynb).
 
 - [Inspect a wrapped API response in Bruno](examples/bruno-sheets-import/). Preview three JSON responses before choosing what goes into a Google Sheet.
 
