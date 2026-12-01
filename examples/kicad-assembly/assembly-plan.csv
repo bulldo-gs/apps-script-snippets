@@ -1,0 +1,6 @@
+Reference,Value,Assembly
+R1,10k,vendor
+R2,10k,hand
+R3,10k,absent
+D1,amber LED,vendor
+R4,1k,hand

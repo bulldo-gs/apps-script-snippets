@@ -162,6 +162,8 @@ Calendar, Forms, and Slides.
 
 [Import a research photo log from Sheets into Tropy](./examples/tropy-photo-import/) and check the archive references before a repeat import.
 
+[Find a hand-soldered part on a KiCad interactive BOM](./examples/kicad-assembly/). Reconcile buying, vendor placement and bench fitting by reference on a five-footprint board.
+
 [Read Zotero child notes in separate Sheets or Excel columns](./examples/zotero-note-columns/). Export a Zotero collection, retain note IDs and citations, and keep formula-like words as text.
 
 [Open the toaster repair notebook in Google Colab](https://colab.research.google.com/github/bulldo-gs/apps-script-snippets/blob/main/examples/repair-outcomes/toaster-repair-bounds.ipynb) or [read it here](examples/repair-outcomes/toaster-repair-bounds.ipynb). Decide whether a 53% repair claim holds when 67 outcomes are missing. Run the same four counts in the [companion Sheets exercise](https://bulldo.gs/demos/repair-outcomes/). The notebook and its Open Repair Alliance data use CC BY-SA 4.0.
