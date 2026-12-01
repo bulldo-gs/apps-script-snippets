@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<!--
+MIT License
+
+Copyright (c) 2026 QuasiLife
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Weekly client report maker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#202525;font:16px/1.55 system-ui,sans-serif}main{max-width:54rem;margin:2rem auto;padding:0 1rem}h1,h2{line-height:1.15}h1{margin-bottom:.5rem}fieldset{border:1px solid #afafa6;margin:1.25rem 0;padding:1rem}legend,label{font-weight:650}label{display:block;margin-top:.7rem}input,textarea,button{font:inherit}input:not([type=color]),textarea{width:100%;padding:.55rem;border:1px solid #767970;border-radius:3px;background:white;color:#202525}input[type=color]{width:5rem;height:2.4rem}textarea{font:14px/1.5 ui-monospace,monospace;white-space:pre}button{margin:.2rem .35rem .2rem 0;padding:.45rem .7rem;cursor:pointer;border:1px solid #42584d;border-radius:3px;background:#fff;color:#253d30}button[type=submit]{background:#214635;color:white}button:disabled{opacity:.55;cursor:default}#feedback{font-weight:650}article{margin:1rem 0;padding:1rem;background:#fff}table{border-collapse:collapse;width:100%}td,th{padding:.35rem;text-align:left;border-bottom:1px solid #dae0df;overflow-wrap:anywhere}.table-wrap{overflow-x:auto}code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>Weekly client report maker</h1>
+<p>Make a client-ready performance report under your agency name. Open this file on your computer, paste one week of figures, then save the finished report for your client. You may brand the exported reports and deliver them to your clients. Everything runs in this browser tab.</p>
+<form id="maker" autocomplete="off">
+<fieldset><legend>Agency branding</legend>
+<label for="agency">Agency or studio name</label><input id="agency" maxlength="100" required placeholder="Your agency">
+<label for="accent">Report accent color</label><input id="accent" type="color" value="#286452">
+</fieldset>
+<fieldset><legend>One client and one week</legend>
+<p>From a spreadsheet, copy one weekly total per location and creative, including the header. Use whole counts, a three-letter currency code and spend with up to two decimal places. Use 0 for measured zeroes. Each report uses one currency.</p>
+<button type="button" id="harbor">Load Harbor Market example</button>
+<button type="button" id="elm">Load Elm Studio example</button>
+<label for="rows">Tab-separated rows</label>
+<textarea id="rows" rows="8" wrap="off" required spellcheck="false" aria-describedby="columns"></textarea>
+<p id="columns">Columns, in order: <code>client, week_ending, location, creative, impressions, clicks, spend, currency</code>. Use YYYY-MM-DD for the week ending. Exclude customer and employee identifiers.</p>
+</fieldset>
+<button type="submit">Review client report</button>
+<button type="button" id="save" disabled>Save client HTML</button>
+</form>
+<p id="feedback" role="status" aria-live="polite"></p><div id="preview"></div>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const header = ['client','week_ending','location','creative','impressions','clicks','spend','currency'];
+const examples = {
+  harbor: [
+    ['Harbor Market','2026-11-27','Pier','Gift guide',10000,100,'140.00','USD'],
+    ['Harbor Market','2026-11-27','Hill','Gift guide',1000,60,'50.00','USD'],
+    ['Harbor Market','2026-11-27','Hill','Winter hours',2000,90,'25.00','USD']
+  ],
+  elm: [
+    ['Elm Studio','2026-11-27','West','Open house',2000,40,'40.00','CAD'],
+    ['Elm Studio','2026-11-27','East','Class preview',1000,10,'15.00','CAD'],
+    ['Elm Studio','2026-11-27','East','Workshop',0,0,'0.00','CAD']
+  ]
+};
+const numbers = new Intl.NumberFormat('en-US');
+let reviewed = null;
+function clearReview(){
+  reviewed = null;
+  byId('save').disabled = true;
+  byId('preview').replaceChildren();
+  byId('feedback').textContent = '';
+}
+byId('maker').addEventListener('input',clearReview);
+for(const [key, rows] of Object.entries(examples)){
+  byId(key).onclick = () => {
+    clearReview();
+    if(!byId('agency').value.trim()) byId('agency').value = 'Example Agency';
+    byId('rows').value = [header,...rows].map(row => row.join('\t')).join('\n');
+  };
+}
+function parseRows(text){
+  const lines = text.trimEnd().replace(/^\uFEFF/,'').split(/\r?\n/);
+  if(lines.shift()?.trim() !== header.join('\t')) throw Error('Copy the eight column headings in the order shown.');
+  if(!lines.length || lines.length > 20000) throw Error('Enter between 1 and 20,000 weekly totals.');
+  const seen = new Set();
+  let scope;
+  return lines.map((line,index) => {
+    const fields = line.split('\t').map(value => value.trim());
+    const [client,week,location,creative,impressions,clicks,spend,currency] = fields;
+    const fail = message => {throw Error('Row ' + (index + 2) + ': ' + message);};
+    if(fields.length !== header.length || fields.some(x=>!x)) fail('Complete all eight fields. Enter 0 for a measured zero.');
+    if([client,location,creative].some(x=>x.length>180)) fail('Keep each name within 180 characters.');
+    const date = new Date(week+'T00:00:00Z');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(week) || !Number.isFinite(date.valueOf()) || date.toISOString().slice(0,10)!==week) fail('Check the week-ending date.');
+    if(!/^[A-Z]{3}$/.test(currency) || !Intl.supportedValuesOf('currency').includes(currency)) fail('Enter a recognized three-letter currency code.');
+    if(!/^\d{1,10}$/.test(impressions) || !/^\d{1,10}$/.test(clicks)) fail('Use nonnegative whole counts of up to ten digits.');
+    if(!/^\d{1,10}(\.\d{1,2})?$/.test(spend)) fail('Use nonnegative spend with up to two decimal places.');
+    if(Number(clicks)>0 && Number(impressions)===0) fail('Check the clicks recorded against zero impressions.');
+    const signature = JSON.stringify([client,week,currency]);
+    if(scope && signature !== scope) fail('Use one client, week and currency per report.');
+    scope = signature;
+    const pair = JSON.stringify([location,creative]);
+    if(seen.has(pair)) fail('This location and creative already have a row. Combine their weekly figures first.');
+    seen.add(pair);
+    const cents = Math.round(Number(spend)*100);
+    return {client,week,location,creative,impressions:Number(impressions),clicks:Number(clicks),cents,currency};
+  });
+}
+function totals(rows){
+  return rows.reduce((sum,row)=>{
+    for(const field of ['impressions','clicks','cents']){
+      sum[field]+=row[field];
+      if(!Number.isSafeInteger(sum[field])) throw Error('Totals exceed the supported range. Use smaller reporting groups.');
+    }
+    return sum;
+  },{impressions:0,clicks:0,cents:0});
+}
+function grouped(rows,field){
+  const groups = new Map();
+  for(const row of rows){
+    const key = row[field];
+    if(!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(row);
+  }
+  return [...groups].map(([name,items])=>({name,...totals(items)})).sort((a,b)=>b.clicks-a.clicks||a.name.localeCompare(b.name));
+}
+function element(tag,text){
+  const node = document.createElement(tag);
+  node.textContent=text;
+  return node;
+}
+function report(rows,agency,accent){
+  const {client,week,currency}=rows[0];
+  const money = cents => new Intl.NumberFormat('en-US',{style:'currency',currency,currencyDisplay:'code',maximumFractionDigits:2,minimumFractionDigits:2}).format(cents/100);
+  const ctr = row => row.impressions ? (100*row.clicks/row.impressions).toFixed(2)+'%' : '—';
+  const doc = document.implementation.createHTMLDocument(client+' weekly campaign report');
+  doc.documentElement.lang='en';
+  const charset=doc.createElement('meta');charset.setAttribute('charset','utf-8');doc.head.prepend(charset);
+  const viewport=doc.createElement('meta');viewport.name='viewport';viewport.content='width=device-width,initial-scale=1';doc.head.append(viewport);
+  const style=doc.createElement('style');
+  style.textContent='*{box-sizing:border-box}body{max-width:58rem;margin:2rem auto;padding:0 1rem;font:16px/1.55 system-ui,sans-serif;color:#202525;background:white}article{border-top:8px solid '+accent+'}h1,h2{line-height:1.2}h1{font-size:2rem}h2{font-size:1.15rem;margin-top:2rem}p{margin:.65rem 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:.45rem;text-align:right;border-bottom:1px solid #ced5d2}th:first-child,td:first-child{text-align:left;overflow-wrap:anywhere}.table-wrap{overflow-x:auto}@media print{body{margin:0}thead{display:table-header-group}tr,h2{break-inside:avoid}h2{break-after:avoid}.table-wrap{overflow:visible}}';
+  doc.head.append(style);
+  const sheet=doc.createElement('article');
+  sheet.append(element('p',agency),element('h1',client),element('p','Campaign performance · Week ending '+week));
+  const all=totals(rows);
+  sheet.append(element('h2','Weekly totals'),element('p',numbers.format(all.impressions)+' impressions · '+numbers.format(all.clicks)+' clicks · '+ctr(all)+' click-through rate · '+money(all.cents)+' spend'));
+  function breakdown(title,label,groups){
+    sheet.append(element('h2',title));
+    const table=doc.createElement('table');
+    const row=table.createTHead().insertRow();
+    for(const name of [label,'Impressions','Clicks','CTR','Spend']){
+      const th=element('th',name);th.scope='col';row.append(th);
+    }
+    const body=table.createTBody();
+    for(const group of groups){
+      const tr=body.insertRow();
+      const name=element('th',group.name);name.scope='row';tr.append(name);
+      for(const value of [numbers.format(group.impressions),numbers.format(group.clicks),ctr(group),money(group.cents)]) tr.insertCell().textContent=value;
+    }
+    const wrap=doc.createElement('div');wrap.className='table-wrap';wrap.append(table);sheet.append(wrap);
+  }
+  breakdown('Locations','Location',grouped(rows,'location'));
+  breakdown('Creative ranked by total clicks','Creative',grouped(rows,'creative'));
+  sheet.append(element('p','CTR is total clicks divided by total impressions. A dash means there were no impressions. Equal click counts share a rank and appear alphabetically.'));
+  doc.body.append(sheet);
+  return doc;
+}
+byId('maker').onsubmit = event => {
+  event.preventDefault();
+  clearReview();
+  try{
+    const agency=byId('agency').value.trim();
+    if(!agency) throw Error('Enter the agency name for this report.');
+    const rows=parseRows(byId('rows').value);
+    const doc=report(rows,agency,byId('accent').value);
+    const slug=rows[0].client.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'client';
+    reviewed={name:slug+'-'+rows[0].week+'.html',html:'<!doctype html>\n'+doc.documentElement.outerHTML};
+    byId('preview').append(doc.querySelector('article').cloneNode(true));
+    byId('save').disabled=false;
+    byId('feedback').textContent='Review the figures below, then save the report. Clients can open the saved HTML or print it to PDF.';
+  }catch(error){
+    byId('feedback').textContent=error.message;
+  }
+};
+byId('save').onclick=()=>{
+  if(!reviewed) return;
+  const url=URL.createObjectURL(new Blob([reviewed.html],{type:'text/html;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download=reviewed.name;link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+</script>
+</body>
+</html>

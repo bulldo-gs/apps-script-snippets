@@ -90,6 +90,8 @@ Calendar, Forms, and Slides.
 
 ## Worked examples
 
+- [Build a weekly report under your agency name](examples/agency-client-report/). Export two fictional clients separately and check the click-through rates before sharing a report.
+
 - [Inspect a wrapped API response in Bruno](examples/bruno-sheets-import/). Preview three JSON responses before choosing what goes into a Google Sheet.
 
 [Draw one survey line per trip in QGIS](examples/survey-legs/README.md). Project a waypoint table from Sheets, compare two trip lines against an interleaved control, and review ambiguous observations.

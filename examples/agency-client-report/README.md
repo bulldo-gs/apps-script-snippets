@@ -1,0 +1,17 @@
+# Weekly reports under your agency's name
+
+Turn one client's weekly spreadsheet export into a stand-alone, printable HTML report. It includes an agency name and accent color, totals across locations, location-level results and creative ranked by recorded clicks. Clients receive a static file with no scripts, sample accounts, or editable source data.
+
+[Download the report maker and both fictional spreadsheets as a ZIP](https://github.com/bulldo-gs/apps-script-snippets/releases/download/agency-client-report-v1/agency-client-report-kit.zip).
+
+1. Extract the ZIP and open `agency-client-report.html` in a current desktop browser. The tool runs offline.
+2. Open `harbor-market.tsv` in a spreadsheet, or open it in a text editor. Copy the header and all three weekly totals, then paste them into **Tab-separated rows**. You can also load these figures with the Harbor Market example button.
+3. Set your agency name and accent color. Select **Review client report**. Harbor Market has 13,000 impressions, 250 clicks, a 1.92% combined click-through rate and USD 215.00 spend. Gift guide leads with 160 clicks across two locations.
+4. Select **Save client HTML**. Open the new file and check its title, data and agency name. You may send this exported report to your client, or print it to PDF.
+5. Duplicate the blank report maker for a second client and paste the contents of `elm-studio.tsv`. Choose the appropriate agency branding and save again. The Elm Studio report has 3,000 impressions, 50 clicks, a 1.67% click-through rate and CAD 55.00 spend. Workshop has zero impressions and its rate is shown as a dash.
+
+For a real report, provide one already-aggregated row for each location and creative in a single client account, week and currency. CTR uses the sums of clicks and impressions. Keep unique-user metrics out of these additive counts. The maker rejects mixed client accounts, weeks or currencies, repeated location/creative pairs and incomplete counts. Replacing the input clears the previously reviewed report.
+
+[Choose how to deliver a weekly spreadsheet report](https://bulldo.gs/field-notes/email-weekly-google-sheets-report/?utm_source=github&utm_medium=example&utm_campaign=agency_client_report_v1).
+
+The maker carries its MIT notice. The two input files are fictional.
