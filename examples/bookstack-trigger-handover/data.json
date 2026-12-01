@@ -1,0 +1,27 @@
+{
+  "book": {
+    "id": 120,
+    "name": "Workspace trigger handover",
+    "description_html": "<p>A service-desk runbook for one scheduled Apps Script job. Import a fresh copy for each client.</p>",
+    "pages": [
+      {
+        "id": 17,
+        "name": "Job record",
+        "priority": 1,
+        "markdown": "Replace each bracketed field before handing this book to the incoming service desk. Keep live account and document details inside the client’s own wiki.\n\n| Item | Client record |\n| --- | --- |\n| Service and expected output | [Job name, normal frequency and destination] |\n| Current installer | [Outgoing role and confirmation of its own trigger] |\n| Replacement installer | [Incoming role and access checks] |\n| Schedule | [Handler, timezone and execution window] |\n| Last confirmed result | [Time, output evidence and whether another execution is in flight] |\n| Next business check | [Expected result, review time and responsible role] |\n\nA missing trigger under the incoming account cannot establish that the outgoing account removed it. Each person checks the triggers created under their own account. A manual run proves only the manual execution.\n\nContinue to the [cutover log]([[bsexport:page:18]]) to record a scheduled rehearsal and agree on the handback."
+      },
+      {
+        "id": 18,
+        "name": "Cutover log",
+        "priority": 2,
+        "markdown": "Use a practice project with fictional inputs and a harmless local output. Check the handler for external destinations before the rehearsal.\n\n| Decision | Client record |\n| --- | --- |\n| Rehearsal | [Manual result, then scheduled result with time and output] |\n| Cleanup | [Who removed the practice trigger and when] |\n| Cutover | [Last confirmed old run, quiet window and responsible installers] |\n| First normal result | [Scheduled execution, expected output and duplicate check] |\n| Stop decision | [Role authorized to stop the new trigger and the recovery contact] |\n\nIf the last delivery is uncertain, compare the actual output to the job record before authorizing another execution. Agree which account will remove its matching trigger before a replacement is installed.\n\nReturn to the [job record]([[bsexport:page:17]]). The [reuse notice]([[bsexport:page:19]]) travels with this book."
+      },
+      {
+        "id": 19,
+        "name": "Reuse notice",
+        "priority": 3,
+        "markdown": "This notice applies to the original BookStack runbook supplied in this download. You may edit the fields, change the book title and deliver your copy to a client under the following terms. Keep this page with redistributed copies.\n\nMIT License\n\nCopyright (c) 2026 bulldo.gs\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+      }
+    ]
+  }
+}
