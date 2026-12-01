@@ -162,6 +162,8 @@ Calendar, Forms, and Slides.
 
 [Import a research photo log from Sheets into Tropy](./examples/tropy-photo-import/) and check the archive references before a repeat import.
 
+[Reprint one cassette download card](./examples/label-download-inserts/). Give the printer one replacement sheet for the witnessed spoil and keep each release copy tied to its own code.
+
 [Find a hand-soldered part on a KiCad interactive BOM](./examples/kicad-assembly/). Reconcile buying, vendor placement and bench fitting by reference on a five-footprint board.
 
 [Read Zotero child notes in separate Sheets or Excel columns](./examples/zotero-note-columns/). Export a Zotero collection, retain note IDs and citations, and keep formula-like words as text.
