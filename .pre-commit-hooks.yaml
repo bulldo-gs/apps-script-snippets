@@ -1,0 +1,7 @@
+- id: clasp-handoff
+  name: Check clasp files against the client handoff
+  description: Compare the local clasp upload preview with a reviewed list of client deliverables.
+  language: script
+  entry: examples/clasp-handoff-check/check.py
+  pass_filenames: false
+  always_run: true

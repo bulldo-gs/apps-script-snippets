@@ -22,6 +22,10 @@ Open your local Apps Script file. Run `:packadd apps-script-snippets`, then
 Type `:BulldogsSnippet ` and press Tab to choose another function. One undo
 restores your file. [Vim package help](doc/bulldogs.txt)
 
+## Before handing a clasp project to a client
+
+[Install the clasp handoff hook](examples/clasp-handoff-check/) to check every file in the local upload preview against that client’s reviewed inventory. It names a missing menu and an unexpected test runner even when the file count stays the same.
+
 ## Before merging exported scripts
 
 The [silent function override exercise](examples/function-overrides/) locates
