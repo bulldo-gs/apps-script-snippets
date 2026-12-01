@@ -10,7 +10,7 @@ Workspace busywork.
 
 ## Snippets
 
-30 copy-paste snippets across Google Sheets, Gmail, Drive, Docs,
+31 copy-paste snippets across Google Sheets, Gmail, Drive, Docs,
 Calendar, Forms, and Slides.
 
 ### Sheets
@@ -70,6 +70,7 @@ Calendar, Forms, and Slides.
 | Script | What it does | Walkthrough |
 |--------|--------------|-------------|
 | [`getPrefillUrl.gs`](snippets/getPrefillUrl.gs) | Build a pre-filled form URL | [Guide](https://bulldo.gs/build-a-prefilled-form-url-in-google-forms/) |
+| [`setBranching.gs`](snippets/setBranching.gs) | Give each attendance choice its own terminal section | [Practice form](examples/attendance-branching.md) · [Guide](https://bulldo.gs/jump-to-a-section-based-on-an-answer-in-google-forms/) |
 
 ### Slides
 
@@ -85,7 +86,7 @@ Calendar, Forms, and Slides.
 
 ## How to use
 
-1. Open your Google Sheet → **Extensions → Apps Script**.
+1. For Sheets, open **Extensions → Apps Script**. For the branching example, open the script editor from the Form’s three-dot menu.
 2. Paste a snippet into the editor.
 3. Adjust the column/range constants at the top of the function to match your sheet.
 4. Run it, or attach it to a trigger or custom menu.
