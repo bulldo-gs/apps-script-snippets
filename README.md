@@ -97,6 +97,7 @@ Calendar, Forms, and Slides.
 |--------|--------------|-------------|
 | [`getPrefillUrl.gs`](snippets/getPrefillUrl.gs) | Build a pre-filled form URL | [Guide](https://bulldo.gs/build-a-prefilled-form-url-in-google-forms/) |
 | [`setBranching.gs`](snippets/setBranching.gs) | Give each attendance choice its own terminal section | [Practice form](examples/attendance-branching.md) · [Guide](https://bulldo.gs/jump-to-a-section-based-on-an-answer-in-google-forms/) |
+| [First registration recorder](examples/forms-first-registration/) | Distinguish a corrected response from a second registration with identical answers | [Confirmation guide](https://bulldo.gs/email-the-respondent-after-form-submission-in-google-forms/#registration-edits) |
 
 ### Slides
 
