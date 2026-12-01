@@ -11,3 +11,7 @@ The map case belongs at reference `007` in box `04`. The card titled `Desk marke
 The first three CSV columns are item property URLs. The following photo-path column points to a file relative to the CSV. To use a different template, export an item from Tropy using your plugin settings and compare its CSV headings. The included workbook keeps archive references and boxes as text and exports the comma and quotation marks inside the titles correctly.
 
 The [template source](archive-card.ttp), spreadsheet and fictional cards are covered by the [MIT license](../../LICENSE). [Official Tropy CSV plugin](https://github.com/tropy/tropy-plugin-csv) · [An archival researcher's question about a spreadsheet import](https://forums.tropy.org/t/import-metadata-from-csv/2784)
+
+## Catalog the publications beside the photographs
+
+A photo log and a bibliography record different things. The [local-history Zotero exercise](https://bulldo.gs/jobs/document-review/?utm_source=github&utm_medium=referral&utm_campaign=tropy_zotero_catalog#local-history-catalog) starts with a catalog spreadsheet and two fictional pamphlets without DOIs or ISBNs. Import the supplied CSL JSON into an empty practice library. Check that Mira Vale appears before Ada Vale on the joint pamphlet and that East Landing Record Circle occupies one author field on the other. Importing the same file twice produced four books in Zotero 10.0.8. The editable CSV, local converter and pamphlet text are included under CC0.
