@@ -200,3 +200,5 @@ one-line header comment that links to a walkthrough. PRs welcome.
 ### English → Spanish translation workshop
 
 [Reuse approved spreadsheet sentences in OmegaT / Reutiliza frases aprobadas en OmegaT](examples/omegat-workshop/). Open the editable worksheet, check the changed quantity in OmegaT, then generate the corrected Spanish instructions.
+
+[Quote a job with internal repetitions](examples/omegat-workshop/quote/). Compare the full source count and the client’s agreed weight, then check a changed quantity in OmegaT.
