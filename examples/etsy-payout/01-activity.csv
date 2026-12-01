@@ -1,0 +1,9 @@
+Date,Transaction ID,Number,Description,Notes,Commodity/Currency,Void Reason,Action,Memo,Full Account Name,Account Name,Amount With Sym,Amount Num.,Value With Sym,Value Num.,Reconcile,Reconcile Date,Rate/Price
+2026-10-30,09339124bbc255b2bc9897c2a68acd65,,Carryover sale,,CURRENCY::USD,,,,Assets:Etsy clearing,Etsy clearing,,12.50,,12.50,n,,1
+2026-10-30,09339124bbc255b2bc9897c2a68acd65,,Carryover sale,,CURRENCY::USD,,,,Income:Shop sales,Shop sales,,-12.50,,-12.50,n,,1
+2026-11-02,ce2778bba1495bddb99010ca219c4be3,,Current sale,,CURRENCY::USD,,,,Assets:Etsy clearing,Etsy clearing,,80.00,,80.00,n,,1
+2026-11-02,ce2778bba1495bddb99010ca219c4be3,,Current sale,,CURRENCY::USD,,,,Income:Shop sales,Shop sales,,-80.00,,-80.00,n,,1
+2026-11-03,8bb6dc2d5e745c3b96f1d6a777459541,,Shop fee,,CURRENCY::USD,,,,Expenses:Shop fees,Shop fees,,4.00,,4.00,n,,1
+2026-11-03,8bb6dc2d5e745c3b96f1d6a777459541,,Shop fee,,CURRENCY::USD,,,,Assets:Etsy clearing,Etsy clearing,,-4.00,,-4.00,n,,1
+2026-11-03,38cde70458da510887dd926b078f8f8a,,Shop refund,,CURRENCY::USD,,,,Income:Shop refunds,Shop refunds,,8.00,,8.00,n,,1
+2026-11-03,38cde70458da510887dd926b078f8f8a,,Shop refund,,CURRENCY::USD,,,,Assets:Etsy clearing,Etsy clearing,,-8.00,,-8.00,n,,1
