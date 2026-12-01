@@ -1,0 +1,15 @@
+[
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "SKU",
+    "expression": "grel:with(cells[\"Catalog Title\"].value,c,if(or(isBlank(c),isBlank(value)),null,c.length().toString()+\":\"+c+value))",
+    "onError": "store-error",
+    "newColumnName": "Catalog key",
+    "columnInsertIndex": 0,
+    "description": "Add Catalog key"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "SKU",
+    "expression": "grel:with(cells[\"Catalog Title\"].value,c,if(or(isBlank(c),isBlank(value)),null,c.length().toString()+\":\"+c+value))",
+    "onError": "store-error",
+    "newColumnName": "Catalog key",
+    "columnInsertIndex": 0,
+    "description": "Add Catalog key"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Catalog key",
+    "expression": "grel:with(cell.cross(\"Shopify catalog before\",\"Catalog key\"),m,if(and(isNonBlank(value),m.length()==1),m[0].cells[\"Fixed Price\"].value,null))",
+    "onError": "store-error",
+    "newColumnName": "Previous fixed",
+    "columnInsertIndex": 0,
+    "description": "Add Previous fixed"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Catalog key",
+    "expression": "grel:with(cell.cross(\"Shopify catalog before\",\"Catalog key\"),m,if(and(isNonBlank(value),m.length()==1),m[0].cells[\"Compare At\"].value,null))",
+    "onError": "store-error",
+    "newColumnName": "Previous compare at",
+    "columnInsertIndex": 1,
+    "description": "Add Previous compare at"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Catalog key",
+    "expression": "grel:with(cells[\"Fixed Price\"].value,f,with(cells[\"Compare At\"].value,p,with(cell.cross(\"Shopify catalog before\",\"Catalog key\"),old,if(isBlank(value),\"Missing catalog or SKU\",if(cell.cross(\"Shopify catalog proposal\",\"Catalog key\").length() > 1,\"Duplicate proposal key\",if(old.length() == 0,\"No fixed-price baseline\",if(old.length() > 1,\"Ambiguous baseline\",if(isBlank(old[0].cells[\"Fixed Price\"].value),\"No fixed-price baseline\",if(and(isBlank(f),isBlank(p)),\"Review removal of fixed price\",if(isBlank(f),\"Needs a fixed price\",if(or(isNull(f.match(/^[0-9]+(?:[.][0-9]+)?$/)),and(isNonBlank(p),isNull(p.match(/^[0-9]+(?:[.][0-9]+)?$/)))),\"Check amount\",if(and(f == old[0].cells[\"Fixed Price\"].value,coalesce(p,\"\") == coalesce(old[0].cells[\"Compare At\"].value,\"\")),\"Unchanged price text\",\"Review revised price\"))))))))))))",
+    "onError": "store-error",
+    "newColumnName": "Price review",
+    "columnInsertIndex": 0,
+    "description": "Add Price review"
+  }
+]

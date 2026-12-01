@@ -1,0 +1,12 @@
+Catalog Title,SKU,Handle,Option1 Name,Option1 Value,Option2 Name,Option2 Value,Option3 Name,Option3 Value,Fixed Price,Compare At,Published,Quantity Increment,Minimum Order Quantity,Maximum Order Quantity,Quantity Break 1,Price Break 1,Quantity Break 2,Price Break 2,Quantity Break 3,Price Break 3,Quantity Break 4,Price Break 4,Quantity Break 5,Price Break 5,Quantity Break 6,Price Break 6,Quantity Break 7,Price Break 7,Quantity Break 8,Price Break 8,Quantity Break 9,Price Break 9,Quantity Break 10,Price Break 10
+Workshop North,0017,sample-0017,Title,Default Title,,,,,,,TRUE,,,,,,,,,,,,,,,,,,,,,,,
+Workshop South,0017,sample-0017,Title,Default Title,,,,,14.00,17.00,TRUE,,,,,,,,,,,,,,,,,,,,,,,
+Workshop North,17,sample-17,Title,Default Title,,,,,0.00,,TRUE,,,,,,,,,,,,,,,,,,,,,,,
+Workshop North,A3,sample-a3,Title,Default Title,,,,,,15.00,TRUE,,,,,,,,,,,,,,,,,,,,,,,
+Workshop North,A4,sample-a4,Title,Default Title,,,,,$7,,TRUE,,,,,,,,,,,,,,,,,,,,,,,
+Workshop North,NEW,sample-new,Title,Default Title,,,,,11.00,,TRUE,,,,,,,,,,,,,,,,,,,,,,,
+Workshop North,X1,sample-x1,Title,Default Title,,,,,8.00,,TRUE,,,,,,,,,,,,,,,,,,,,,,,
+Workshop North,,sample-option-only,Title,Default Title,,,,,8.00,,TRUE,,,,,,,,,,,,,,,,,,,,,,,
+Workshop North,D2,sample-d2,Title,Default Title,,,,,10.50,,TRUE,,,,,,,,,,,,,,,,,,,,,,,
+Workshop North,D2,sample-d2,Title,Default Title,,,,,9.50,,TRUE,,,,,,,,,,,,,,,,,,,,,,,
+Workshop North,NOFIX,sample-nofix,Title,Default Title,,,,,,,TRUE,,,,,,,,,,,,,,,,,,,,,,,

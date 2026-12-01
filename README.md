@@ -124,6 +124,8 @@ Calendar, Forms, and Slides.
 
 [Enter a shop payout in GnuCash](examples/etsy-payout/README.md). Prepare balanced split transactions in Sheets and watch the clearing account empty when the transfer arrives. [Settle a posted customer invoice when the processor withholds a fee](examples/etsy-payout/gnucash-invoice-processor-fee.md).
 
+[Find which wholesale price a proposed Shopify CSV would remove](examples/shopify-catalog-price-review/). Compare two B2B catalogs privately in OpenRefine and reuse the exercise in a merchant handbook.
+
 [Check which workbook an earlier WooCommerce buyer can download](examples/woocommerce-workbook-revisions/README.md). Compare replacing a file with adding a second edition in a disposable shop.
 
 [Check a local Apps Script file for legacy Rhino syntax](examples/rhino-migration/README.md), then run a scratch V8 project to catch a year value that still changes after parsing succeeds.
