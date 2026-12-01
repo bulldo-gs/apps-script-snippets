@@ -49,6 +49,18 @@ SOFTWARE.
 <textarea id="rows" rows="8" wrap="off" required spellcheck="false" aria-describedby="columns"></textarea>
 <p id="columns">Columns, in order: <code>client, week_ending, location, creative, impressions, clicks, spend, currency</code>. Use YYYY-MM-DD for the week ending. Exclude customer and employee identifiers.</p>
 </fieldset>
+<fieldset><legend>Matomo weekly unique visitors (optional)</legend>
+<p>Use one Matomo site and segment for the same client and reporting week. Copy aggregate rows with the five headings shown below. A weekly <code>nb_uniq_visitors</code> from Visits Summary counts visitors across the whole week. Daily counts can include the same visitor more than once across days.</p>
+<button type="button" id="known-visitors">Try a week with a verified weekly count</button>
+<button type="button" id="daily-visitors">Try a week with daily counts only</button>
+<label for="visitor-source">Visitor source rows</label>
+<textarea id="visitor-source" rows="4" wrap="off" spellcheck="false" aria-describedby="visitor-columns"></textarea>
+<p id="visitor-columns">Tab-separated columns: <code>client, period_end, period, metric, value</code>. Use <code>week</code> or <code>day</code> and ISO dates in the property's reporting time zone. Leave this box empty to omit visitors from the report. A measured weekly zero is valid.</p>
+<details><summary>Why 2 visitors on Monday and 2 on Tuesday might mean 2 or 4 for the week</summary>
+<p>All other days have zero in these fictional ledgers.</p>
+<table><thead><tr><th>Ledger</th><th>Monday</th><th>Tuesday</th><th>Distinct in week</th></tr></thead><tbody><tr><td>Returning pair</td><td>A, B</td><td>A, B</td><td>2</td></tr><tr><td>Different pairs</td><td>A, B</td><td>C, D</td><td>4</td></tr></tbody></table>
+<p>Both daily exports read 2, 2, 0, 0, 0, 0, 0. The daily counts alone hide which visitors returned. Get a weekly distinct count for the same scope or leave the metric unavailable.</p></details>
+</fieldset>
 <button type="submit">Review client report</button>
 <button type="button" id="save" disabled>Save client HTML</button>
 </form>
@@ -84,7 +96,49 @@ for(const [key, rows] of Object.entries(examples)){
     clearReview();
     if(!byId('agency').value.trim()) byId('agency').value = 'Example Agency';
     byId('rows').value = [header,...rows].map(row => row.join('\t')).join('\n');
+    byId('visitor-source').value = '';
   };
+}
+const visitorHeader = ['client','period_end','period','metric','value'];
+function visitorExample(week, known){
+  clearReview();
+  if(!byId('agency').value.trim()) byId('agency').value = 'Example Agency';
+  const rows = examples.harbor.map(([client,,...metrics]) => [client,week,...metrics]);
+  byId('rows').value = [header,...rows].map(row => row.join('\t')).join('\n');
+  const daily = [2,2,0,0,0,0,0].map((count,index) => {
+    const date = new Date(Date.parse(week+'T00:00:00Z') - (6-index)*86400000);
+    return ['Harbor Market',date.toISOString().slice(0,10),'day','nb_uniq_visitors',count];
+  });
+  if(known) daily.push(['Harbor Market',week,'week','nb_uniq_visitors',2]);
+  byId('visitor-source').value = [visitorHeader,...daily].map(row => row.join('\t')).join('\n');
+}
+byId('known-visitors').onclick=()=>visitorExample('2026-11-22',true);
+byId('daily-visitors').onclick=()=>visitorExample('2026-11-29',false);
+
+function visitorMetric(source, scope){
+  if(!source.trim()) return undefined;
+  const [heading,...lines]=source.trimEnd().replace(/^\uFEFF/,'').split(/\r?\n/);
+  if(heading!==visitorHeader.join('\t') || !lines.length || lines.length>9) throw Error('Copy the five visitor headers and up to nine aggregate rows.');
+  const earliest=new Date(Date.parse(scope.week+'T00:00:00Z')-6*86400000).toISOString().slice(0,10);
+  let result=null;
+  const observedDays=[];
+  const seen=new Set();
+  for(const line of lines){
+    const parts=line.split('\t').map(x=>x.trim());
+    const [client,end,period,metric,value]=parts;
+    const date=new Date(end+'T00:00:00Z');
+    if(parts.length!==5 || client!==scope.client || !Number.isFinite(date.valueOf()) || date.toISOString().slice(0,10)!==end || end<earliest || end>scope.week) throw Error('Visitor rows must match the client and dates of this report.');
+    if(period==='week' && end!==scope.week) throw Error('The visitor week must end on the report’s week-ending date.');
+    if(!['day','week'].includes(period) || !(metric==='nb_uniq_visitors' || (metric==='sum_daily_nb_uniq_visitors' && period==='week'))) throw Error('Use a Matomo unique-visitor metric and a day or week period.');
+    if(!/^\d{1,12}$/.test(value)) throw Error('Enter an observed whole count for each visitor row. Omit a missing weekly row.');
+    const key=[period,end,metric].join('/');
+    if(seen.has(key)) throw Error('Keep one visitor row per period and metric.');
+    seen.add(key);
+    if(period==='week' && metric==='nb_uniq_visitors') result=Number(value);
+    if(period==='day') observedDays.push(Number(value));
+  }
+  if(result!==null && (observedDays.some(count=>count>result) || (observedDays.length===7 && result>observedDays.reduce((a,b)=>a+b,0)))) throw Error('The weekly and daily counts disagree. Check the site, segment and date window.');
+  return result;
 }
 function parseRows(text){
   const lines = text.trimEnd().replace(/^\uFEFF/,'').split(/\r?\n/);
@@ -137,7 +191,7 @@ function element(tag,text){
   node.textContent=text;
   return node;
 }
-function report(rows,agency,accent){
+function report(rows,agency,accent,visitors){
   const {client,week,currency}=rows[0];
   const money = cents => new Intl.NumberFormat('en-US',{style:'currency',currency,currencyDisplay:'code',maximumFractionDigits:2,minimumFractionDigits:2}).format(cents/100);
   const ctr = row => row.impressions ? (100*row.clicks/row.impressions).toFixed(2)+'%' : '—';
@@ -152,6 +206,11 @@ function report(rows,agency,accent){
   sheet.append(element('p',agency),element('h1',client),element('p','Campaign performance · Week ending '+week));
   const all=totals(rows);
   sheet.append(element('h2','Weekly totals'),element('p',numbers.format(all.impressions)+' impressions · '+numbers.format(all.clicks)+' clicks · '+ctr(all)+' click-through rate · '+money(all.cents)+' spend'));
+  if(visitors!==undefined){
+    sheet.append(element('h2','Weekly unique visitors'),element('p',visitors===null
+      ? 'Unavailable. The supplied data contains no weekly distinct visitor count.'
+      : numbers.format(visitors)+' · Matomo Visits Summary, week ending '+week));
+  }
   function breakdown(title,label,groups){
     sheet.append(element('h2',title));
     const table=doc.createElement('table');
@@ -180,7 +239,8 @@ byId('maker').onsubmit = event => {
     const agency=byId('agency').value.trim();
     if(!agency) throw Error('Enter the agency name for this report.');
     const rows=parseRows(byId('rows').value);
-    const doc=report(rows,agency,byId('accent').value);
+    const visitors=visitorMetric(byId('visitor-source').value,rows[0]);
+    const doc=report(rows,agency,byId('accent').value,visitors);
     const slug=rows[0].client.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'client';
     reviewed={name:slug+'-'+rows[0].week+'.html',html:'<!doctype html>\n'+doc.documentElement.outerHTML};
     byId('preview').append(doc.querySelector('article').cloneNode(true));
