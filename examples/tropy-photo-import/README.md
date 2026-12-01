@@ -15,3 +15,7 @@ The [template source](archive-card.ttp), spreadsheet and fictional cards are cov
 ## Catalog the publications beside the photographs
 
 A photo log and a bibliography record different things. The [local-history Zotero exercise](https://bulldo.gs/jobs/document-review/?utm_source=github&utm_medium=referral&utm_campaign=tropy_zotero_catalog#local-history-catalog) starts with a catalog spreadsheet and two fictional pamphlets without DOIs or ISBNs. Import the supplied CSL JSON into an empty practice library. Check that Mira Vale appears before Ada Vale on the joint pamphlet and that East Landing Record Circle occupies one author field on the other. Importing the same file twice produced four books in Zotero 10.0.8. The editable CSV, local converter and pamphlet text are included under CC0.
+
+### Proof a bibliography before printing
+
+A catalogue row reads “Mapping QGIS in River Vale: A pocket atlas.” [Compare three printed references](https://bulldo.gs/jobs/document-review/?utm_source=github&utm_medium=referral&utm_campaign=tropy_bibliography_case#bibliography-case) to see which spelling survives Zotero export and which words the bibliography style changes. The exercise includes the original sheet and the typeset page.
