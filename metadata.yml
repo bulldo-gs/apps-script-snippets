@@ -1,0 +1,31 @@
+creativeWorkStatus: Published
+type: LearningResource
+name: Which slide image needs a description?
+description: >-
+  An editable, one-question H5P exercise for instructors teaching accessible
+  presentations. Learners decide how a screen reader user would find a workshop
+  entrance when one slide contains a floor plan and another has a decorative
+  strip. Each choice includes feedback. Open the activity in Lumi or a course
+  with H5P Multiple Choice 1.16.
+id: https://bulldo.gs/demos/which-slide-image-needs-a-description.h5p
+creator:
+  - type: Organization
+    name: bulldo.gs
+license: https://creativecommons.org/licenses/by/4.0/
+inLanguage:
+  - en
+keywords:
+  - slide accessibility
+  - alternative text
+  - accessible teaching
+  - H5P
+learningResourceType:
+  - https://w3id.org/kim/hcrt/drill_and_practice
+educationalLevel:
+  - https://w3id.org/kim/educationalLevel/level_A
+datePublished: '2026-12-01'
+isPartOf:
+  - id: https://bulldo.gs/field-notes/review-image-descriptions-google-slides/
+    name: Find images to review for alt text in Google Slides
+about:
+  - https://w3id.org/kim/hochschulfaechersystematik/n0
