@@ -31,3 +31,7 @@ On December 1, 2026, all five files offered by the native My Account screen matc
 ## Help a catalog manager check a variation import
 
 A Field cup comes in two finishes. A typo in the Ink variation’s parent SKU can leave the storefront offering only Moss, even when WooCommerce’s import summary counts both variations. [Check both rows in Sheets and rehearse the storefront repair](https://bulldo.gs/demos/woocommerce-variation-import/?utm_source=github&utm_medium=referral&utm_campaign=woocommerce-workbook-publishers). The exercise includes two reusable CSVs and a disposable WordPress Playground shop.
+
+## Include one workbook with a shippable workshop kit
+
+A physical kit can include its own downloadable companion. In the practice shop, check whether each order offers the planner while the box is still being prepared. The editable workbook can be rebranded and bundled with a workshop. [Pack a shippable kit with its learner workbook](https://bulldo.gs/demos/woocommerce-variation-import/?utm_source=github&utm_medium=referral&utm_campaign=physical-kit-companion#workshop-companion).
