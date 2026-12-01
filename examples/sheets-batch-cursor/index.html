@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume a Sheets batch after a row moves</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.45 system-ui,sans-serif; color: #22201e; background: #fffbf5; }
+  body { margin: 0; padding: clamp(12px, 4vw, 30px); max-width: 46rem; }
+  h1 { margin: 0; font-size: clamp(1.3rem, 5vw, 1.95rem); line-height: 1.16; }
+  p { margin: .65rem 0; }
+  label { display: block; font-weight: 650; margin-bottom: .25rem; }
+  select, button { font: inherit; max-width: 100%; padding: .45rem .6rem; border: 1px solid #665f56; border-radius: .25rem; }
+  select { background: white; }
+  button { background: #762b22; color: white; border-color: #762b22; font-weight: 620; cursor: pointer; margin: .3rem 0; }
+  :focus-visible { outline: 3px solid #007084; outline-offset: 2px; }
+  .results { margin: .7rem 0; padding: .55rem .8rem; background: #fff; border-left: 4px solid #b04b36; }
+  .results p { margin: .2rem 0; }
+  output { font-weight: 650; }
+  small { color: #413a34; }
+</style>
+<main>
+  <h1>Resume a batch after a row moves</h1>
+  <p>Six records start in order. A = 4, B = 6, C = 0, D = 8, E = 2, F = 0. The worker counts zeros three rows at a time.</p>
+  <label for="placement">Change between the two runs</label>
+  <select id="placement">
+    <option value="keep">Leave the six rows in place</option>
+    <option value="0">Insert X before A</option>
+    <option value="3">Insert X before D</option>
+    <option value="6">Append X after F</option>
+  </select>
+  <button type="button" id="run">Run both batches</button>
+  <section aria-live="polite" aria-atomic="true" class="results">
+    <p>First batch <output id="first"></output></p>
+    <p>Resumed batch <output id="second"></output></p>
+    <p>Zeros counted <output id="zeros"></output></p>
+    <p>Repeated original IDs <output id="repeated"></output></p>
+    <p>Missing original IDs <output id="missing"></output></p>
+  </section>
+  <small>X has value 9. The worker saves the original last row before starting. This browser model mirrors the tutorial’s two-run Apps Script exercise.</small>
+</main>
+<script>
+  const original = [
+    {id:'A', value:4}, {id:'B', value:6}, {id:'C', value:0},
+    {id:'D', value:8}, {id:'E', value:2}, {id:'F', value:0}
+  ];
+  function runBatches() {
+    const sheet = original.slice();
+    const savedEnd = sheet.length;
+    const next = 3;
+    const first = sheet.slice(0, next);
+    const placement = document.getElementById('placement').value;
+    if (placement !== 'keep') sheet.splice(Number(placement), 0, {id:'X', value:9});
+    const second = sheet.slice(next, savedEnd);
+    const visited = [...first, ...second];
+    const counts = new Map();
+    for (const record of visited) counts.set(record.id, (counts.get(record.id) || 0) + 1);
+    const ids = records => records.map(record => record.id).join(', ') || 'none';
+    const values = {
+      first: ids(first), second: ids(second),
+      zeros: visited.filter(record => record.value === 0).length,
+      repeated: ids(original.filter(record => counts.get(record.id) > 1)),
+      missing: ids(original.filter(record => !counts.has(record.id)))
+    };
+    for (const [key, value] of Object.entries(values)) document.getElementById(key).textContent = value;
+  }
+  document.getElementById('run').addEventListener('click', runBatches);
+  runBatches();
+</script>
+</html>
