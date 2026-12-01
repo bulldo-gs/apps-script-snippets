@@ -2,6 +2,19 @@
 
 A library has two copies of *The Lantern Atlas* and one copy of *Reeds & Rivers*. The two Atlas rows sit apart in the spreadsheet. Try this batch in a disposable Koha MARC21 training catalogue. It uses the practice library codes `MAIN` and `WEST` and the item type `BOOK`. Create those first if your training catalogue uses different codes. Start with none of the three practice barcodes in the catalogue.
 
+## Count copies in Datasette Lite
+
+[Open the three fictional holdings and run the branch comparison](https://lite.datasette.io/?url=https%3A%2F%2Fbulldo.gs%2Fdemos%2Fkoha-workshop%2Fholdings.db&ref=stable#/holdings?sql=SELECT+%27All+branches%27+AS+branch%2C+COUNT%28DISTINCT+title_id%29+AS+titles%2C+COUNT%28*%29+AS+copies+FROM+holdings+UNION+ALL+SELECT+home_branch%2C+COUNT%28DISTINCT+title_id%29%2C+COUNT%28*%29+FROM+holdings+GROUP+BY+home_branch). The first visit loads the browser version of Datasette. The **All branches** row shows two bibliographic title IDs and three physical copies. MAIN has one copy and WEST has two.
+
+In the SQL editor, replace the query with the following and choose **Run SQL**.
+
+```sql
+SELECT barcode, home_branch FROM holdings
+WHERE title_id = 'M-01' ORDER BY barcode;
+```
+
+The two copies of *The Lantern Atlas* are `0007` at MAIN and `0008` at WEST. Barcodes are stored as text in the [practice SQLite database](https://bulldo.gs/demos/koha-workshop/holdings.db). Compare them with the TSV before staging the records in Koha.
+
 ## Stage the example
 
 1. Open **Cataloging → Stage MARC records for import**. Upload `holdings.xml`, select bibliographic records, MARCXML and UTF-8.
