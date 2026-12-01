@@ -2,6 +2,18 @@
 
 A single time-ordered line jumps between two fictional survey legs. The model makes a separate open line for each trip and holds questionable rows for review. All coordinates are invented for this exercise. Use QGIS Desktop with its built-in Processing plugin. Tested with QGIS 3.40.15.
 
+## Install the model in the QGIS Processing Toolbox
+
+In QGIS 3.40, install **QGIS Resource Sharing** from the regular QGIS plugin manager. Open Resource Sharing and choose **Settings → Add repository**. Enter a name such as *bulldo.gs field survey* and paste the public source URL.
+
+```text
+https://github.com/bulldo-gs/apps-script-snippets.git
+```
+
+Choose **All collections → Separate survey legs → Install**. Search for **Separate survey legs** in the Processing Toolbox and use the `waypoints.csv` in this folder as the input table. The expected outputs are two trip lines (Ash and Birch), six accepted points and seven rows for review. To remove the installed model, use **Installed collections → Separate survey legs → Uninstall**.
+
+Tested with Resource Sharing 1.2.0 in a clean QGIS 3.40.15 profile. A second installation over the first requests a `master` branch that the plugin cannot fetch. For a later model revision, use the individual [model file](separate-survey-legs.model3) with the Model Designer's **Open Model** command. The [field workshop](https://bulldo.gs/demos/umap-public-markers/#survey-legs) includes the practice workbook and printable check.
+
 ## Run the rehearsal
 
 1. Extract all the files. In QGIS, drag `waypoints.csv` from the Browser panel into the Layers panel as an **attribute table**. You can also use Add Delimited Text Layer and select **No geometry**. Load all thirteen rows, including the observation with a blank longitude.
