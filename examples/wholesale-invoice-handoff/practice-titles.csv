@@ -1,0 +1,5 @@
+Item,Item,Item,Item,Item,Item,Item
+Item Name,Purpose,Type,Unit Type,Rate,Sales Acc.,Purchase Acc.
+Item.name,Item.for,Item.itemType,Item.unit,Item.rate,Item.incomeAccount,Item.expenseAccount
+River Almanac,Sales,Product,Unit,14,Sales,Cost of Goods Sold
+The Last Ferry,Sales,Product,Unit,9,Sales,Cost of Goods Sold

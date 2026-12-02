@@ -1,0 +1,5 @@
+Party,Party,Party
+Name,Role,Default Account
+Party.name,Party.role,Party.defaultAccount
+Harbor Bookshop,Customer,Debtors
+Maple Books,Customer,Debtors

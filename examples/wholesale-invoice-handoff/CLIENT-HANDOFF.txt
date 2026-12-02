@@ -1,0 +1,19 @@
+Wholesale invoice handoff | DOCK practice imprint
+Frappe Books 0.36.0, desktop Import Wizard
+
+A bookshop ordered two River Almanacs at 14 and one copy of The Last Ferry at 9. A second bookshop ordered three River Almanacs at 14. Check the two draft invoices before any posting. These are fictional book orders; no payment, royalty or tax calculation is included.
+
+Prepare your copy
+1. Work in a disposable Frappe Books company. The demo uses Debtors, Sales, Cost of Goods Sold, Unit and the SINV- series. Check that these accounts, unit and series exist in the practice company. The native demo displayed its own INR currency; the register gives amounts in the practice company's currency.
+2. Open wholesale-register.xlsx in Sheets or Calc. Replace DOCK in Register!B2 with your imprint code. You may replace the imprint on this text handoff and share your own copy. Enter an order key on every line. Check that all three statuses say Ready. Export the Export tab alone as CSV. With an invalid or missing input the three formula output rows are blank.
+3. The workbook covers three sample lines. For a longer register in Google Sheets, copy wholesale-rows.gs into Extensions > Apps Script. Create an empty tab and enter =WHOLESALE_ROWS(Register!B2,Register!A5:F7) in A1. Extend F7 through the last order row. The six input columns are order key, customer, item, quantity, unit rate and invoice date. Store codes such as 04 as text. The function checks each row and stops for inconsistent customers or dates within the same order. Download the resulting tab as CSV. The source data stays in your spreadsheet.
+
+Try the import
+4. In the practice company, open Setup > Import Wizard. Choose Party, select practice-customers.csv, then Import Data. Repeat with Item and practice-titles.csv. These two setup imports are for an empty practice fixture. If these named customers and titles already exist, use the existing records.
+5. Choose Sales Invoice and select your exported CSV (or wholesale-orders.csv for the supplied DOCK copy). Keep the three header rows with their field names. Choose Import Data and then No at “Submit entries?” to keep the invoices as drafts. Open Show Me and read each draft, including every book and quantity.
+6. Harbor Bookshop should have two River Almanacs and one Last Ferry, total 37. Maple Books should have three River Almanacs, total 42. The importer groups the two Harbor rows by their repeated order key. The saved invoices get identifiers from the practice company's number series.
+
+Try the missing line in a fresh practice copy
+The blank-order-key.csv deliberately omits the key for Harbor's second book. Frappe Books 0.36.0 still reported two imported entries. Harbor's total was 28 and Maple's 42. The missing key dropped a line worth 9. A second import can create another set of drafts, so use a separate demonstration file when comparing the two runs. To switch between clients, use the original workbook and a clean database copy.
+
+All titles, customers, data, workbook and instructions are original practice materials released under CC0 1.0. The optional Apps Script source is MIT-licensed. See LICENSE.txt.

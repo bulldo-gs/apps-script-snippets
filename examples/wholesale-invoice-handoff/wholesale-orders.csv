@@ -1,0 +1,6 @@
+Sales Invoice,Sales Invoice,Sales Invoice,Sales Invoice,Sales Invoice,Sales Invoice Item,Sales Invoice Item,Sales Invoice Item,Sales Invoice Item
+Invoice No,Number Series,Customer,Account,Date,Item,Rate,Quantity,Account
+SalesInvoice.name,SalesInvoice.numberSeries,SalesInvoice.party,SalesInvoice.account,SalesInvoice.date,SalesInvoiceItem.item,SalesInvoiceItem.rate,SalesInvoiceItem.quantity,SalesInvoiceItem.account
+DOCK-04,SINV-,Harbor Bookshop,Debtors,2026-12-02,River Almanac,14,2,Sales
+DOCK-04,SINV-,Harbor Bookshop,Debtors,2026-12-02,The Last Ferry,9,1,Sales
+DOCK-12,SINV-,Maple Books,Debtors,2026-12-02,River Almanac,14,3,Sales
