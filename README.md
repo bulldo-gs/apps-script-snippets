@@ -18,6 +18,10 @@ Column 26 is Z. What comes after it? Try the function in a blank spreadsheet.
 
 [Browse the snippet catalog](#snippets) or [see how column letters work](https://bulldo.gs/convert-a-column-number-to-a-letter-in-google-sheets/).
 
+## Try a Sheets example in your coding assistant
+
+A library import has two copies with the same barcode. Can your assistant identify which row needs review? [Open the local spreadsheet rehearsal](mcp-examples/#install-the-desktop-bundle) and ask it to run the duplicate-barcode case. The included rows produce `Repeated barcode on row 3.` The exercise runs locally and needs no Google account.
+
 ## Insert a function in Vim
 
 Clone the repository into Vim’s optional packages directory (Vim 8.1 or newer):
