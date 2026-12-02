@@ -8,6 +8,16 @@ into the Apps Script editor (**Extensions → Apps Script**).
 Maintained by **[bulldo.gs](https://bulldo.gs)** — tools that gnaw through Google
 Workspace busywork.
 
+## Try your first snippet in Google Sheets
+
+Column 26 is Z. What comes after it? Try the function in a blank spreadsheet.
+
+1. Open [the column-to-letter source](snippets/columnToLetter.gs) and copy the whole file.
+2. In a blank Google Sheet, open **Extensions → Apps Script**. Replace the sample code in **Code.gs** with the copied source, save the project, and return to the sheet.
+3. Enter `26` in **A1** and `=columnToLetter(A1)` in **B1**. B1 should show **Z**. Change A1 to `27` and B1 should update to **AA**.
+
+[Browse the snippet catalog](#snippets) or [see how column letters work](https://bulldo.gs/convert-a-column-number-to-a-letter-in-google-sheets/).
+
 ## Insert a function in Vim
 
 Clone the repository into Vim’s optional packages directory (Vim 8.1 or newer):
@@ -50,7 +60,7 @@ and an intentional override remain distinct from a syntax error.
 
 ## Snippets
 
-31 copy-paste snippets across Google Sheets, Gmail, Drive, Docs,
+Copy-paste snippets across Google Sheets, Gmail, Drive, Docs,
 Calendar, Forms, and Slides.
 
 ### Sheets
