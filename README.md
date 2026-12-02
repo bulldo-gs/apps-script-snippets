@@ -22,6 +22,10 @@ Open your local Apps Script file. Run `:packadd apps-script-snippets`, then
 Type `:BulldogsSnippet ` and press Tab to choose another function. One undo
 restores your file. [Vim package help](doc/bulldogs.txt)
 
+## Schedule a weekly Gmail reply
+
+[Preview a Thursday-to-Monday out-of-office reply](examples/weekly-gmail-reply/) for a part-time working week. Compare spring and autumn clock changes, choose who receives replies and check how the script handles a manual holiday.
+
 ## Diagnose a form-submit event
 
 If a confirmation handler expects `e.response` or `e.namedValues`, the [local submit-event skill](skills/apps-script-submit-event/SKILL.md) distinguishes two submission shapes, a manual editor invocation and incomplete evidence. Rehearse with field names only. Install it in the project where you want to use it:
