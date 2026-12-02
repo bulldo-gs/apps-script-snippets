@@ -25,3 +25,9 @@ When the preview looks right, turn **Append this row** on and perform the action
 In a disposable Home Assistant Core 2026.11.3 instance, the imported script returned both fictional readings in preview. Two preview runs made zero append calls. One confirmed run made one append call. Six invalid-input cases made zero further calls. We also exercised the native Google Sheets row builder with a simulated worksheet whose headers were in a different order. These checks used synthetic readings and a local substitute for the provider.
 
 [Google Sheets integration](https://www.home-assistant.io/integrations/google_sheets/) · [Append action](https://www.home-assistant.io/actions/google_sheets.append_sheet/) · [Practitioner’s confirmed two-tariff example](https://community.home-assistant.io/t/google-sheets-integration-write-slimmelezer-data-to-column-e-or-f-howto/986714/8)
+
+## When the source meter resets every day
+
+An energy installer needs both the current reading and a record of any interval the device missed. In a two-site Home Assistant rehearsal, Harbor reported 5.2 kWh and then zero at midnight. Its helper kept the 5.2 kWh. On another night the source went offline and returned at 0.2 kWh. The accounted total stayed at 6.0 until the next measured increase. The customer’s handoff records a gap for that interval.
+
+[Open the editable two-site installer register and matching utility-meter settings](https://bulldo.gs/demos/resetting-energy-meter/). The Harbor and Ridge fixtures let you check your own copy against 6.7 kWh with incomplete coverage and 2.4 kWh since the baseline, respectively.
