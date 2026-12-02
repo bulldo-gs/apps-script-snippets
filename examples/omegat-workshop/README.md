@@ -6,6 +6,10 @@ Una memoria de traducción conserva frases completas. En este ejercicio, la suge
 
 [Download the complete practice kit / Descargar el ejercicio (.zip)](https://github.com/bulldo-gs/apps-script-snippets/releases/download/omegat-workshop-v1/omegat-workshop-en-es.zip)
 
+## Give the subcontractor one client’s terminology
+
+[Open the two fictional client glossaries](glossaries/) to see why an English badge becomes *credencial* for one client and *insignia* for the other. Export a single supplier copy from the agency register.
+
 ## Estimate the translator’s fee
 
 A second front-desk instruction repeats five words. [Compare two quotes for the same source](quote/) in OmegaT and an editable spreadsheet. Change the color of one envelope to see which price changes.
