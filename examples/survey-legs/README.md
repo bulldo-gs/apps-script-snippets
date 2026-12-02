@@ -47,3 +47,7 @@ Original model, fixtures, print proof and script © 2026 bulldo.gs. MIT license 
 ## GPX-Aufzeichnungen mit Unterbrechung
 
 [Die Lücke im GPX-Track prüfen](https://bulldo.gs/demos/umap-public-markers/?via=qgis_trackluecke#gpx-trackluecke). Vier Messpunkte können einen Track mit zwei getrennten Abschnitten bilden. Öffne die beiden Exporte im Feldeditor und vergleiche die aufgezeichnete Strecke mit der künstlichen Verbindung.
+
+## Before a waypoint reaches the map
+
+Two fictional districts both contain a town called Springbank. Give the field team a place picker with stable codes before joining their records to a map. The [district survey exercise and editable XLSForm](https://bulldo.gs/demos/umap-public-markers/?via=qgis_field_training#district-towns) lets a trainer switch districts, read both native ODK instance values, and download the teaching files.
