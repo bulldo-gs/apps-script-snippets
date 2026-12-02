@@ -20,7 +20,7 @@ Column 26 is Z. What comes after it? Try the function in a blank spreadsheet.
 
 ## Try a Sheets example in your coding assistant
 
-A library import has two copies with the same barcode. Can your assistant identify which row needs review? [Open the local spreadsheet rehearsal](mcp-examples/#install-the-desktop-bundle) and ask it to run the duplicate-barcode case. The included rows produce `Repeated barcode on row 3.` The exercise runs locally and needs no Google account.
+A library import has two copies with the same barcode. Can your assistant identify which row needs review? [Open the local spreadsheet rehearsal](mcp-examples/README.md#install-the-desktop-bundle) and ask it to run the duplicate-barcode case. The included rows produce `Repeated barcode on row 3.` The exercise runs locally and needs no Google account.
 
 ## Insert a function in Vim
 
