@@ -2,6 +2,17 @@
 
 Ask your coding assistant, “Two copies of a library book have the same barcode in my import sheet. Which example can show what happens?” It can find the Koha example, read the exact Apps Script and run its comparison. The practice rows produce the message `Repeated barcode on row 3.`
 
+## Install the desktop bundle
+
+[Download Workspace spreadsheet rehearsals 0.1.0](https://github.com/bulldo-gs/apps-script-snippets/releases/download/workspace-rehearsals-mcpb-v0.1.0/workspace-rehearsals-0.1.0.mcpb). The bundle contains the three practice sheets, their Apps Script sources, the Node.js server and its dependencies. It runs the included examples locally, with no Google account or API key.
+
+1. Open the downloaded MCPB in a desktop client that supports local MCP Bundles and Node.js 20 or newer. If the client provides an extension installer, select the downloaded file there.
+2. Review the publisher and the two listed tools, then confirm the local installation. This release is an unsigned community extension. A managed desktop may require administrator approval.
+3. Ask the client to run the Koha library example with the comparison inputs. The second copy uses the first copy’s barcode, and the exercise returns `Repeated barcode on row 3.`
+4. Open the original fixture or source to inspect how it reached that result. Remove the extension in your client's settings when finished.
+
+The [release page](https://github.com/bulldo-gs/apps-script-snippets/releases/tag/workspace-rehearsals-mcpb-v0.1.0) lists the SHA-256 of this file. For a local rebuild, place the official MCPB CLI on your PATH and run `node mcp-examples/package-desktop.mjs` from the repository root. This edition was packed with `@anthropic-ai/mcpb` 2.1.2. Its [manifest](desktop/manifest.json) declares the entry point, runtime and tools. Third-party notices and practice-file licenses are included.
+
 ## Install in Gemini CLI
 
 With Node.js 20 or newer and Gemini CLI installed, clone the public source and install that directory. The extension includes its dependencies.

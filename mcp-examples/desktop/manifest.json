@@ -1,0 +1,25 @@
+{
+  "manifest_version": "0.3",
+  "name": "bulldogs-workspace-rehearsals",
+  "display_name": "Workspace spreadsheet rehearsals",
+  "version": "0.1.0",
+  "description": "Try a duplicate library barcode, a withheld cookbook entry or reordered survey columns with the original Apps Script and sample rows.",
+  "author": { "name": "bulldo.gs", "url": "https://bulldo.gs/" },
+  "repository": { "type": "git", "url": "https://github.com/bulldo-gs/apps-script-snippets" },
+  "homepage": "https://github.com/bulldo-gs/apps-script-snippets/tree/main/mcp-examples",
+  "server": {
+    "type": "node",
+    "entry_point": "mcp-examples/gemini-runtime.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/mcp-examples/gemini-runtime.mjs"]
+    }
+  },
+  "tools": [
+    { "name": "list_workspace_examples", "description": "Find the included exercises and their source and practice inputs." },
+    { "name": "rehearse_workspace_example", "description": "Run an example with its original inputs or its built-in comparison." }
+  ],
+  "keywords": ["google-sheets", "apps-script", "spreadsheets"],
+  "license": "MIT",
+  "compatibility": { "runtimes": { "node": ">=20" } }
+}
