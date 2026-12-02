@@ -38,6 +38,7 @@
     Person den richtigen Eingang findet. Jede Antwort wird begründet. Zur Bearbeitung
     in Lumi Desktop oder in einem Kurs mit H5P Multiple Choice 1.16.
   id: https://bulldo.gs/demos/welches-folienbild-braucht-einen-alternativtext.h5p
+  image: https://raw.githubusercontent.com/bulldo-gs/apps-script-snippets/main/collections/slide-accessibility/alternativtext-vorschau.png
   creator:
     - type: Organization
       name: bulldo.gs
