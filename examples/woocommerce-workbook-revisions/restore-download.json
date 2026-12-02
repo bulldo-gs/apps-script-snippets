@@ -1,0 +1,67 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Restore the missing workshop supplement",
+    "author": "bulldo.gs"
+  },
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "7.1.5"
+  },
+  "landingPage": "/?pagename=restore-workshop-file",
+  "login": true,
+  "steps": [
+    {
+      "step": "defineWpConfigConsts",
+      "consts": {
+        "DISABLE_WP_CRON": true,
+        "WP_ENVIRONMENT_TYPE": "local",
+        "BULLDOGS_RESTORE_LAB": true
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/block-practice-mail.php",
+      "data": "<?php\nadd_filter( 'pre_wp_mail', '__return_true' );\nadd_filter( 'woocommerce_available_payment_gateways', '__return_empty_array' );\n"
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "url",
+        "url": "https://downloads.wordpress.org/plugin/woocommerce.11.3.1.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "woocommerce_coming_soon": "no",
+        "woocommerce_onboarding_profile": {
+          "completed": true
+        }
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/workbook-v1.zip",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/bulldo-gs/apps-script-snippets/c5c3aa73d117e9f94d84536efca52e442ff8830c/examples/woocommerce-workbook-revisions/workbook-v1.zip"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/workbook-v2.zip",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/bulldo-gs/apps-script-snippets/c5c3aa73d117e9f94d84536efca52e442ff8830c/examples/woocommerce-workbook-revisions/workbook-v2.zip"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\n// Original MIT licensed demonstration for a fresh, disposable WordPress Playground.\nrequire_once '/wordpress/wp-load.php';\nif ( ! defined( 'BULLDOGS_RESTORE_LAB' ) || ! BULLDOGS_RESTORE_LAB || wp_get_environment_type() !== 'local' ) {\n    throw new RuntimeException( 'Use the supplied disposable practice shop.' );\n}\nif ( get_option( 'bulldogs_restore_ready' ) ) { return; }\nif ( ! class_exists( 'WooCommerce' ) || wc_get_orders( array( 'limit' => 1 ) ) || wc_get_products( array( 'limit' => 1 ) ) ) {\n    throw new RuntimeException( 'Start with a fresh, empty practice shop.' );\n}\ndelete_transient( '_wc_activation_redirect' );\n$ticket_buyer = get_user_by( 'login', 'admin' );\n$other_buyer = wp_insert_user( array( 'user_login' => 'other-reader', 'user_pass' => wp_generate_password( 32 ),\n    'user_email' => 'other-reader@example.invalid', 'role' => 'customer' ) );\nif ( ! $ticket_buyer || is_wp_error( $other_buyer ) ) { throw new RuntimeException( 'Practice customers unavailable.' ); }\n$uploads = wp_upload_dir();\n$folder = $uploads['basedir'] . '/woocommerce_uploads';\nif ( ! wp_mkdir_p( $folder ) ) { throw new RuntimeException( 'Cannot create practice file directory.' ); }\nfunction support_file( $name, $edition, $uploads, $folder ) {\n    $basename = 'workbook-' . $edition . '.zip';\n    if ( ! copy( '/tmp/' . $basename, $folder . '/' . $basename ) ) { throw new RuntimeException( 'Missing sample edition.' ); }\n    $row = new WC_Product_Download();\n    $row->set_id( wp_generate_uuid4() );\n    $row->set_name( $name );\n    $row->set_file( $uploads['baseurl'] . '/woocommerce_uploads/' . $basename );\n    return $row;\n}\nfunction support_order( $buyer, $email, $product ) {\n    $order = wc_create_order( array( 'customer_id' => $buyer ) );\n    if ( is_wp_error( $order ) ) { throw new RuntimeException( 'Could not create sample order.' ); }\n    $order->set_billing_email( $email );\n    $order->add_product( $product, 1 );\n    $order->calculate_totals();\n    $order->update_status( 'completed' );\n    return $order;\n}\n$original = support_file( 'Workshop register', 'v1', $uploads, $folder );\n$extra = support_file( 'Seats-left supplement', 'v2', $uploads, $folder );\n$kit = new WC_Product_Simple();\n$kit->set_name( 'Harbor workshop seats' );\n$kit->set_regular_price( '0' );\n$kit->set_status( 'publish' );\n$kit->set_virtual( true );\n$kit->set_downloadable( true );\n$kit->set_download_limit( 2 );\n$kit->set_download_expiry( 14 );\n$kit->set_downloads( array( $original ) );\n$kit->save();\n$ticket = support_order( $ticket_buyer->ID, 'ticket-holder@example.invalid', $kit );\n$control = support_order( $other_buyer, 'other-reader@example.invalid', $kit );\n$kit->set_downloads( array( $original, $extra ) );\n$kit->save();\nupdate_user_meta( $ticket_buyer->ID, 'metaboxhidden_woocommerce_page_wc-orders', array() );\nupdate_user_meta( $ticket_buyer->ID, 'metaboxhidden_shop_order', array() );\n$body = '<p>Two customers completed their orders before the Seats-left supplement was added. Only the ticket holder has requested the new file. Both orders began with two downloads of the Workshop register.</p>';\n$body .= '<ol><li>Open <a href=\"' . esc_url( wc_get_account_endpoint_url( 'downloads' ) ) . '\">Ticket holder’s Downloads</a> and download Workshop register once. Refresh this view to read the remaining allowance.</li>';\n$body .= '<li>Open <a href=\"' . esc_url( $ticket->get_edit_order_url() ) . '\">Ticket order</a>. Under Downloadable product permissions, search for Harbor workshop seats, select it and click <strong>Grant access</strong>. If the panel is hidden, enable it under Screen Options.</li>';\n$body .= '<li>Reopen the ticket holder’s Downloads. Record both remaining counts, then open the supplement. Compare <a href=\"' . esc_url( $control->get_edit_order_url() ) . '\">Other customer’s order</a> under Downloadable product permissions. The control customer has made no downloads and requested no supplement.</li></ol>';\n$body .= '<p>The ticket holder is also the shop administrator in this disposable demonstration. The second customer has a separate account. Email and real payment are disabled. The new supplement is a separate product file. This particular product has one missing file on the ticket order. Grant access selects a product and can add every missing file for it.</p>';\n$page = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Restore the missing workshop supplement',\n    'post_name' => 'restore-workshop-file', 'post_content' => $body ), true );\nif ( is_wp_error( $page ) ) { throw new RuntimeException( 'Could not create the practice instructions.' ); }\nupdate_option( 'bulldogs_restore_ready', true );\n"
+    }
+  ]
+}

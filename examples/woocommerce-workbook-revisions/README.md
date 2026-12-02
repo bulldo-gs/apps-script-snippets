@@ -39,3 +39,12 @@ A physical kit can include its own downloadable companion. In the practice shop,
 ## Test a sale on one finish
 
 [Open the Field cup pricing exercise](https://bulldo.gs/demos/woocommerce-variation-import/#variation-sale). Start the free browser practice shop, choose Moss and Ink, and compare each selected price with the range shown on the parent product. Its one-row CSV changes only the Ink variation.
+
+
+## Resolve a returning buyer’s support ticket
+
+Two customers ordered Harbor workshop seats before the Seats-left supplement was added. One customer has already used a register download. Practice granting the product’s missing file on that customer’s order. Read both files and their remaining allowances in the native buyer account, then check the other customer’s separate order. A support team can import the case register into Sheets to record the before and after values.
+
+In WooCommerce 11.3.1 the native **Grant access** button for the ticket order added the missing supplement. The original register retained one download and its original expiry. The other customer retained two original downloads and received no supplement. Grant access operates on a product and can add multiple missing files if a product has more than one.
+
+[Open the support ticket and get the Sheets register](https://bulldo.gs/demos/woocommerce-variation-import/?utm_source=github&utm_medium=referral&utm_campaign=returning_workbook#restore-one-file) · [Launch the practice directly in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Fbulldo-gs%2Fapps-script-snippets%2Fmain%2Fexamples%2Fwoocommerce-workbook-revisions%2Frestore-download.json)
