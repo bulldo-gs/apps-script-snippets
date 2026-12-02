@@ -27,3 +27,26 @@ Early,Hall,2,0:25:00,0:25:00`
 	// Early: 15 minutes
 	// Night: 20 minutes
 }
+
+func ExampleStopAccess() {
+	// Two trips share Bridge at 08:10. Each row keeps its own permissions.
+	stops := []struct{ trip, stop, departure, pickup, dropOff string }{
+		{"Local", "Bridge", "08:10:00", "", "0"},
+		{"Express", "Bridge", "08:10:00", "1", "0"},
+		{"Express", "Junction", "08:14:00", "1", "1"},
+		{"Local", "Mill", "08:21:00", "2", "3"},
+	}
+	for _, row := range stops {
+		access, err := gtfsclock.StopAccess(row.pickup, row.dropOff)
+		if err != nil {
+			panic(err)
+		}
+		fmt.Printf("%s %s %s: board %s / alight %s\n",
+			row.trip, row.stop, row.departure, access.Board, access.Alight)
+	}
+	// Output:
+	// Local Bridge 08:10:00: board regular / alight regular
+	// Express Bridge 08:10:00: board unavailable / alight regular
+	// Express Junction 08:14:00: board unavailable / alight unavailable
+	// Local Mill 08:21:00: board phone agency / alight coordinate with driver
+}

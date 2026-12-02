@@ -53,3 +53,11 @@ func TestStructure(t *testing.T) {
 		t.Fatalf("CSV result=%v err=%v", r, e)
 	}
 }
+
+func TestInvalidStopAccess(t *testing.T) {
+	for _, fields := range [][2]string{{"4", "0"}, {"0", "x"}} {
+		if result, err := StopAccess(fields[0], fields[1]); err == nil || result != (Access{}) {
+			t.Errorf("invalid fields %q returned %+v, %v", fields, result, err)
+		}
+	}
+}
