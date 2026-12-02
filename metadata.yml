@@ -124,3 +124,31 @@
     - https://w3id.org/kim/hochschulfaechersystematik/n71
   learningResourceType:
     - https://w3id.org/kim/hcrt/text
+- creativeWorkStatus: Published
+  type: LearningResource
+  name: 'Prozentwerte gewichten: Mit dem Rad zur Schule'
+  description: >-
+    Welche relative Häufigkeit ergibt sich für zwei Klassen zusammen, wenn in
+    Klasse A 25 Prozent und in Klasse B 75 Prozent mit dem Rad zur Schule
+    fahren? Lernende tauschen die Klassengrößen, prüfen ihre Vorhersage und
+    untersuchen auch leere Klassen. Mit interaktiver Übung, GeoGebra-Datei
+    und einer Tabelle für den Unterricht.
+  id: https://bulldo.gs/demos/klassenanteile/
+  image: https://bulldo.gs/demos/klassenanteile/vorschau.png
+  creator:
+    - type: Organization
+      name: bulldo.gs
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage:
+    - de
+  keywords:
+    - relative Häufigkeit
+    - gewichteter Mittelwert
+    - Klassengröße
+    - Prozentrechnung
+    - GeoGebra
+  about:
+    - https://w3id.org/kim/hochschulfaechersystematik/n312
+  learningResourceType:
+    - https://w3id.org/kim/hcrt/drill_and_practice
+  datePublished: '2026-12-02'
