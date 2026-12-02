@@ -38,6 +38,8 @@ npx skills add bulldo-gs/apps-script-snippets --skill apps-script-submit-event
 
 [Install the clasp handoff hook](examples/clasp-handoff-check/) to check every file in the local upload preview against that client’s reviewed inventory. It names a missing menu and an unexpected test runner even when the file count stays the same.
 
+For a client reviewing an add-on release, compare the explicit OAuth scopes in their last and next revisions. The [GitHub CLI scope reviewer](https://github.com/bulldo-gs/gh-apps-script-scopes) lists additions and removals across every Apps Script manifest and flags a move from read-only Sheets access to read/write.
+
 ## Before merging exported scripts
 
 The [silent function override exercise](examples/function-overrides/) locates
