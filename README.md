@@ -16,7 +16,7 @@ Column 26 is Z. What comes after it? Try the function in a blank spreadsheet.
 2. In a blank Google Sheet, open **Extensions → Apps Script**. Replace the sample code in **Code.gs** with the copied source, save the project, and return to the sheet.
 3. Enter `26` in **A1** and `=columnToLetter(A1)` in **B1**. B1 should show **Z**. Change A1 to `27` and B1 should update to **AA**.
 
-[Browse the snippet catalog](#snippets) or [see how column letters work](https://bulldo.gs/convert-a-column-number-to-a-letter-in-google-sheets/).
+Try `16384`, then `16385`. The labels move from **XFD** to **XFE**. The function computes a name even when your tab has fewer columns. [See the tested Sheets boundaries and input examples](https://bulldo.gs/convert-a-column-number-to-a-letter-in-google-sheets/#column-limits), or [browse the snippet catalog](#snippets).
 
 ## Try a Sheets example in your coding assistant
 
