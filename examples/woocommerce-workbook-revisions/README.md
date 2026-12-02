@@ -35,3 +35,7 @@ A Field cup comes in two finishes. A typo in the Ink variation’s parent SKU ca
 ## Include one workbook with a shippable workshop kit
 
 A physical kit can include its own downloadable companion. In the practice shop, check whether each order offers the planner while the box is still being prepared. The editable workbook can be rebranded and bundled with a workshop. [Pack a shippable kit with its learner workbook](https://bulldo.gs/demos/woocommerce-variation-import/?utm_source=github&utm_medium=referral&utm_campaign=physical-kit-companion#workshop-companion).
+
+## Test a sale on one finish
+
+[Open the Field cup pricing exercise](https://bulldo.gs/demos/woocommerce-variation-import/#variation-sale). Start the free browser practice shop, choose Moss and Ink, and compare each selected price with the range shown on the parent product. Its one-row CSV changes only the Ink variation.
