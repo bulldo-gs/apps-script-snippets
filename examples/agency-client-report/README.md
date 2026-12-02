@@ -4,6 +4,14 @@ Turn one client's weekly spreadsheet export into a stand-alone, printable HTML r
 
 [Download the report maker and both fictional spreadsheets as a ZIP](https://github.com/bulldo-gs/apps-script-snippets/releases/download/agency-client-report-v2/agency-client-report-kit.zip).
 
+### A reporting desk inside WordPress
+
+An agency can install the same editor on a client's site and link it from a White Label CMS welcome panel. Open the Elm Studio panel, enter your agency name, and save a report from the sample spreadsheet rows. The installable ZIP includes the editor, its MIT license and the handoff instructions for a second site.
+
+[Try the client dashboard in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fbulldo.gs%2Fdemos%2Fclient-handoff%2Freporting-desk.json) · [Download the WordPress plugin](https://bulldo.gs/demos/client-handoff/weekly-client-report-1.0.1.zip)
+
+### Run the standalone editor
+
 1. Extract the ZIP and open `agency-client-report.html` in a current desktop browser. The tool runs offline.
 2. Open `harbor-market.tsv` in a spreadsheet, or open it in a text editor. Copy the header and all three weekly totals, then paste them into **Tab-separated rows**. You can also load these figures with the Harbor Market example button.
 3. Set your agency name and accent color. Select **Review client report**. Harbor Market has 13,000 impressions, 250 clicks, a 1.92% combined click-through rate and USD 215.00 spend. Gift guide leads with 160 clicks across two locations.
