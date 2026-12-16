@@ -193,6 +193,8 @@ Calendar, Forms, and Slides.
 
 [Keep the last page of a Salesforce campaign report](./examples/salesforce-campaign-pages/). Rehearse a complete weekly refresh, then break its continuation and check that the last complete Google Sheet survives.
 
+[Freeze a monthly client score](examples/monthly-score-close/). Compare changing reports by account ID, including new accounts and zero baselines.
+
 [Reconcile campaign spend and CRM purchases before a weekly client report](./examples/weekly-campaign-cpa/). Catch a repeated spend row and check the true cost per acquisition against both source totals.
 
 [Read Zotero child notes in separate Sheets or Excel columns](./examples/zotero-note-columns/). Export a Zotero collection, retain note IDs and citations, and keep formula-like words as text.
