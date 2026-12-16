@@ -191,6 +191,8 @@ Calendar, Forms, and Slides.
 
 [Find a hand-soldered part on a KiCad interactive BOM](./examples/kicad-assembly/). Reconcile buying, vendor placement and bench fitting by reference on a five-footprint board.
 
+[Reconcile campaign spend and CRM purchases before a weekly client report](./examples/weekly-campaign-cpa/). Catch a repeated spend row and check the true cost per acquisition against both source totals.
+
 [Read Zotero child notes in separate Sheets or Excel columns](./examples/zotero-note-columns/). Export a Zotero collection, retain note IDs and citations, and keep formula-like words as text.
 
 [Open the toaster repair notebook in Google Colab](https://colab.research.google.com/github/bulldo-gs/apps-script-snippets/blob/main/examples/repair-outcomes/toaster-repair-bounds.ipynb) or [read it here](examples/repair-outcomes/toaster-repair-bounds.ipynb). Decide whether a 53% repair claim holds when 67 outcomes are missing. Run the same four counts in the [companion Sheets exercise](https://bulldo.gs/demos/repair-outcomes/). The notebook and its Open Repair Alliance data use CC BY-SA 4.0.
