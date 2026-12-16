@@ -191,6 +191,8 @@ Calendar, Forms, and Slides.
 
 [Find a hand-soldered part on a KiCad interactive BOM](./examples/kicad-assembly/). Reconcile buying, vendor placement and bench fitting by reference on a five-footprint board.
 
+[Keep the last page of a Salesforce campaign report](./examples/salesforce-campaign-pages/). Rehearse a complete weekly refresh, then break its continuation and check that the last complete Google Sheet survives.
+
 [Reconcile campaign spend and CRM purchases before a weekly client report](./examples/weekly-campaign-cpa/). Catch a repeated spend row and check the true cost per acquisition against both source totals.
 
 [Read Zotero child notes in separate Sheets or Excel columns](./examples/zotero-note-columns/). Export a Zotero collection, retain note IDs and citations, and keep formula-like words as text.
